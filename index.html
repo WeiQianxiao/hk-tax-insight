@@ -1,0 +1,1383 @@
+<!DOCTYPE html><html lang="zh-Hant-HK"><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>香港薪俸稅計算機｜HK TAX INSIGHT</title>
+<meta name="description" content="快速估算你 2026/27 課稅年度的香港薪俸稅。">
+<script>try{var l=localStorage.getItem('hktax-lang');document.documentElement.lang=(l==='en')?'en':'zh-Hant-HK';}catch(e){}</script>
+<style>
+:root{--bg:#fff;--bg2:#F6F6F6;--line:#E5E5E5;--text:#202020;--muted:#707070;--accent:#EC6519;--accent-ink:#B8470C;--accent-tint:#FDEEE6;--grey1:#CFCFCF;--grey2:#E1E1E1}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;font-family:Inter,"Helvetica Neue",Arial,"PingFang HK","Noto Sans HK","Noto Sans TC","Microsoft JhengHei","Heiti TC",sans-serif;color:var(--text);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+html[lang^="zh"] body{line-height:1.7}
+html[lang^="zh"] h1,html[lang^="zh"] h2{letter-spacing:0}
+h1,h2,h3,h4,p,ul,ol,dl{margin:0}
+ul,ol{padding:0;list-style:none}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+@media(min-width:700px){.wrap{padding:0 24px}}
+
+/* header */
+.masthead{border-bottom:1px solid var(--line)}
+.masthead .wrap{display:flex;align-items:center;justify-content:space-between;height:48px;gap:8px}
+.brand{font-weight:800;letter-spacing:.06em;font-size:.85rem;display:flex;align-items:center;gap:8px;white-space:nowrap;min-width:0}
+.brand i{display:inline-block;width:10px;height:10px;background:var(--accent);flex:none}
+.langSwitch{display:flex;align-items:center;font-size:.85rem;white-space:nowrap;flex:none}
+.langSwitch button{background:none;border:0;border-bottom:2px solid transparent;padding:0 8px;height:44px;min-width:40px;cursor:pointer;color:var(--muted);font-weight:600;transition:color .2s,border-color .2s}
+.langSwitch button:hover{color:var(--text)}
+.langSwitch button[aria-pressed=true]{color:var(--text);font-weight:800;border-bottom-color:var(--accent)}
+.langSwitch .sep{color:#BDBDBD}
+@media(max-width:359px){.masthead .wrap{padding:0 12px}.brand{font-size:.78rem;letter-spacing:.03em}.langSwitch{font-size:.8rem}.langSwitch button{padding:0 6px}}
+
+/* intro */
+.intro{padding:20px 0 0}
+.intro h1{font-size:clamp(1.55rem,5.2vw,2.3rem);line-height:1.2;font-weight:800;letter-spacing:-.015em;margin:0 0 6px;text-wrap:balance}
+.deck{font-size:clamp(.95rem,2.6vw,1.1rem);line-height:1.45;color:var(--muted)}
+
+/* sections */
+.sec{padding:28px 0;border-top:1px solid var(--line)}
+.sec.first{border-top:0;padding-top:16px}
+.sec.alt{background:var(--bg2)}
+.sec.compact{padding:8px 0 24px}
+@media(min-width:700px){.sec{padding:40px 0}.sec.first{padding-top:20px}.sec.compact{padding:12px 0 32px}}
+.secHead{margin-bottom:18px}
+.secHead::before{content:"";display:block;width:28px;height:3px;background:var(--accent);margin-bottom:10px}
+h2{font-size:clamp(1.25rem,3.6vw,1.6rem);line-height:1.2;font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.02rem;font-weight:700}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--text);background:var(--text);color:#fff;padding:8px 20px;font-weight:700;font-size:.92rem;cursor:pointer;text-decoration:none;transition:background .2s,color .2s}
+.btn:hover{background:#000}
+.btn.ghost{background:transparent;color:var(--text)}
+.btn.ghost:hover{background:var(--text);color:#fff}
+.btn.small{padding:8px 14px;font-size:.85rem}
+.linkBtn{background:none;border:0;padding:0 4px;min-height:44px;display:inline-flex;align-items:center;color:var(--accent-ink);font-weight:700;cursor:pointer;text-decoration:underline;font-size:.88rem}
+
+/* layout */
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+@media(min-width:900px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}.cols.wide-left{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+
+/* form */
+.field{margin-bottom:18px}
+.labelRow{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+label,.lbl{font-weight:700;font-size:.93rem}
+.hint{font-size:.82rem;color:var(--muted);margin:-2px 0 8px}
+.infoBtn{width:28px;height:28px;border-radius:50%;border:1px solid var(--muted);background:#fff;color:var(--muted);font-size:.78rem;font-weight:700;line-height:1;cursor:pointer;padding:0;flex:none}
+@media(pointer:coarse){.infoBtn{width:32px;height:32px}}
+.infoBtn[aria-expanded=true]{background:var(--accent);border-color:var(--accent);color:var(--text)}
+.info{font-size:.84rem;background:var(--bg2);border-left:3px solid var(--accent);padding:8px 12px;margin:0 0 10px;color:#404040}
+.sec.alt .info{background:#fff}
+.error{color:#B3261E;font-size:.84rem;margin-top:6px;font-weight:600}
+.money{display:flex;align-items:stretch;border:1px solid #BDBDBD;background:#fff;min-height:46px;transition:border-color .2s,box-shadow .2s}
+.money:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-tint)}
+.money.invalid{border-color:#B3261E}
+.money .prefix{padding:0 12px;display:flex;align-items:center;background:var(--bg2);color:var(--muted);font-size:.85rem;font-weight:700;border-right:1px solid var(--line);flex:none}
+.money input{flex:1;min-width:0;border:0;padding:10px 12px;font-size:1rem;background:transparent;outline:0}
+.money input:disabled{color:var(--muted);background:var(--bg2)}
+select,input[type=date]{display:block;width:100%;max-width:100%;min-width:0;min-height:46px;border:1px solid #BDBDBD;background:#fff;padding:10px 12px;font-size:1rem;border-radius:0;text-align:left}
+input[type=date]{-webkit-appearance:none;appearance:none}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
+select:focus,input[type=date]:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px var(--accent-tint)}
+.segmented{display:flex;flex-wrap:wrap;gap:8px}
+.segOpt{flex:1 1 140px;position:relative;cursor:pointer;margin:0}
+.segOpt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.segOpt span{display:flex;align-items:center;justify-content:center;min-height:44px;text-align:center;border:1px solid #BDBDBD;padding:8px 10px;font-size:.9rem;font-weight:600;background:#fff;transition:all .2s;height:100%}
+.segOpt.on span{border-color:var(--accent);background:var(--accent-tint);box-shadow:inset 0 -3px 0 var(--accent)}
+.segOpt input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.88rem;padding:6px 0;cursor:pointer;line-height:1.45}
+.check input{margin-top:2px;width:20px;height:20px;accent-color:var(--accent);flex:none}
+.panel{border-top:1px solid var(--line);padding-top:14px;margin-top:8px}
+.sec.alt .panel{border-color:#D8D8D8}
+.status{font-size:.84rem;margin-top:6px;color:var(--muted)}
+.status.ok{color:#1d6b3a;font-weight:600}
+.status.error,.status.unsupported{color:#B3261E;font-weight:600}
+.status.pending{color:var(--accent-ink);font-weight:600}
+.childRow{border-top:1px solid var(--line);padding:12px 0}
+.live{margin-top:8px;border-top:2px solid var(--text);padding:10px 0;display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;justify-content:space-between}
+.live strong{font-size:1.35rem;color:var(--text)}
+.liveActions{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px}
+.liveActions a{color:var(--accent-ink);font-weight:700;font-size:.9rem;min-height:44px;display:inline-flex;align-items:center}
+
+/* accordion */
+.acc{border-top:1px solid var(--line)}
+.acc:last-of-type{border-bottom:1px solid var(--line)}
+.accBtn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;background:none;border:0;padding:12px 0;min-height:48px;cursor:pointer;text-align:left;font-weight:700;font-size:1rem}
+.accBtn .chev{font-size:1.4rem;line-height:1;color:var(--accent-ink);transition:transform .25s;flex:none}
+.accBtn[aria-expanded=true] .chev{transform:rotate(45deg)}
+.accSub{display:block;font-weight:400;font-size:.84rem;color:var(--muted);margin-top:2px}
+.badge{display:inline-block;margin-left:8px;font-size:.72rem;font-weight:700;background:var(--accent-tint);color:var(--accent-ink);padding:2px 8px;border-radius:10px;vertical-align:middle}
+.accWrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}
+.accWrap.open{grid-template-rows:1fr}
+.accInner{overflow:hidden;min-height:0}
+.accWrap:not(.open) .accInner{visibility:hidden;transition:visibility 0s .28s}
+.accPad{padding:4px 0 20px}
+.depCard,.dedCard{border:1px solid var(--line);padding:12px;margin-bottom:14px;background:#fff}
+@media(min-width:600px){.depCard,.dedCard{padding:16px}}
+.cardHead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:8px;gap:2px 8px}
+.cardHead h4{font-size:.95rem}
+.notice{border-left:4px solid var(--accent);background:var(--accent-tint);padding:10px 12px;font-size:.88rem;margin:12px 0}
+.notice.err{border-color:#B3261E;background:#FCEDEC}
+.notice ul{margin-top:6px;padding-left:18px;list-style:disc}
+.notice li{margin:3px 0}
+
+/* results */
+.hero{border-top:2px solid var(--text);padding-top:12px}
+.eyebrow{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+html[lang^="zh"] .eyebrow{letter-spacing:.04em}
+.heroNum{font-size:clamp(2.1rem,9vw,3.6rem);font-weight:800;letter-spacing:-.025em;line-height:1.1;color:var(--accent);margin:4px 0;overflow-wrap:anywhere}
+.heroSub{color:#404040;font-size:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{flex:1 1 200px;border:1px solid var(--line);padding:10px 12px;background:#fff;transition:all .25s;min-width:0}
+.chip span{display:block;font-size:.78rem;color:var(--muted);font-weight:600}
+.chip strong{font-size:1.15rem;overflow-wrap:anywhere}
+.chip em{font-style:normal;font-size:.72rem;font-weight:800;color:var(--accent-ink);margin-left:8px;text-transform:uppercase;letter-spacing:.06em}
+.chip.on{border-color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent)}
+.stat{padding:10px 0;border-top:1px solid var(--line)}
+.stat:first-child{border-top:2px solid var(--text)}
+.statTop{display:flex;justify-content:space-between;gap:4px 16px;align-items:center;flex-wrap:wrap}
+.statTop .labelRow{margin-bottom:0}
+.statVal{font-size:1.3rem;font-weight:800;letter-spacing:-.01em;overflow-wrap:anywhere}
+.statSub{font-size:.8rem;color:var(--muted);margin-top:2px}
+.chartBlock{margin-bottom:26px}
+.chartBlock h3{margin-bottom:2px}
+.chartCap{font-size:.82rem;color:var(--muted);margin-bottom:10px}
+.bar{display:flex;height:36px;background:var(--line);overflow:hidden}
+.barSeg{height:100%;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;overflow:hidden;white-space:nowrap;transition:width .4s ease}
+.legend{display:flex;flex-direction:column;gap:6px;margin-top:10px;font-size:.86rem}
+.legend li{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+.legend i{display:inline-block;width:12px;height:12px;flex:none;align-self:center;border:1px solid rgba(0,0,0,.12)}
+.muted{color:var(--muted)}
+.steps{counter-reset:s;margin-top:6px}
+.steps>li{counter-increment:s;padding:14px 0 14px 36px;border-top:1px solid var(--line);position:relative}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:14px;width:24px;height:24px;border-radius:50%;background:var(--text);color:#fff;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+.steps h4{font-size:.98rem;margin-bottom:4px}
+.steps p{font-size:.88rem;color:#404040}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:.9rem;padding:3px 0}
+.kv span:first-child{min-width:0}
+.kv span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;flex:none}
+.kv.total{border-top:1px solid var(--text);margin-top:6px;padding-top:8px;font-weight:800}
+
+/* tables */
+.tbl{width:100%;border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums}
+.tbl th{text-align:left;font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:8px 6px;border-bottom:2px solid var(--text);font-weight:700}
+.tbl td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th:not(:first-child),.tbl td:not(:first-child){text-align:right}
+.tbl tr.zero td{color:#9a9a9a}
+.tbl tfoot td{font-weight:800;border-bottom:0}
+.tbl.sim td:first-child{font-weight:600}
+.tbl.sim td.hl{color:var(--accent-ink);font-weight:800}
+@media(max-width:599px){
+  .tbl.bands thead,.tbl.sim thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .tbl.bands,.tbl.bands tbody,.tbl.bands tfoot,.tbl.sim,.tbl.sim tbody{display:block}
+  .tbl.bands tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"band tax" "amt rate";gap:2px 12px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .tbl.bands td{display:block;padding:0;border:0}
+  .tbl.bands td.c-band{grid-area:band;font-weight:600;text-align:left}
+  .tbl.bands td.c-tax{grid-area:tax;text-align:right;font-weight:700}
+  .tbl.bands td.c-amt{grid-area:amt;text-align:left;font-size:.8rem;color:var(--muted)}
+  .tbl.bands td.c-rate{grid-area:rate;text-align:right;font-size:.8rem;color:var(--muted)}
+  .tbl.bands td.c-amt::before,.tbl.bands td.c-rate::before{content:attr(data-label) " "}
+  .tbl.bands tr.zero td.c-band{color:#9a9a9a}
+  .tbl.bands tfoot tr{display:flex;justify-content:space-between;gap:12px;border-top:2px solid var(--text);padding:8px 0}
+  .tbl.bands tfoot td{padding:0;text-align:left}
+  .tbl.bands tfoot td:last-child{text-align:right}
+  .tbl.sim tbody tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 12px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .tbl.sim td{display:block;padding:0;border:0}
+  .tbl.sim td.s-m{grid-column:1/-1;text-align:left;font-weight:700}
+  .tbl.sim td.s-v{text-align:left}
+  .tbl.sim td.s-v::before{content:attr(data-label);display:block;font-size:.72rem;color:var(--muted);font-weight:600}
+}
+
+/* simulator */
+.insight{border-left:5px solid var(--accent);padding:4px 0 4px 14px;font-size:clamp(1rem,2.4vw,1.2rem);font-weight:700;line-height:1.4;margin:0 0 10px}
+html[lang^="zh"] .insight{line-height:1.6}
+.shareLine{font-size:.88rem;color:#404040;margin:0 0 20px}
+.shareLine strong{color:var(--accent-ink)}
+.slider{width:100%;accent-color:var(--accent);height:44px;margin:0}
+.sliderMeta{display:flex;justify-content:space-between;gap:8px;font-size:.75rem;color:var(--muted)}
+.cmpRow{margin-bottom:14px}
+.cmpHead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 12px;font-size:.88rem;margin-bottom:6px}
+.cmpHead strong{font-weight:800}
+.curveWrap{width:100%;min-height:250px}
+.curveWrap svg{display:block;max-width:100%}
+.dots{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:.84rem;margin-top:6px}
+.dots i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.dots .axes{flex-basis:100%}
+.method p{font-size:.93rem;margin:0 0 10px;color:#303030}
+.method a{color:var(--accent-ink);font-weight:700;overflow-wrap:anywhere}
+.method .limits{font-size:.84rem;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<noscript><p style="padding:20px">此互動計算機需要啟用 JavaScript。 / This interactive calculator needs JavaScript enabled.</p></noscript>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+
+<!-- ============================================================
+     TAX ENGINE — unchanged. Pure logic, no DOM, no React, no language.
+     ============================================================ -->
+<script>
+(function (global) {
+  'use strict';
+
+  const RULES = Object.freeze({
+    year: '2026/27',
+    start: '2026-04-01',
+    end: '2027-03-31',
+    allowance: { basic: 145000, married: 290000, child: 140000, maxChildren: 9, parent60: 55000, parent55: 27500 },
+    newbornBornOnOrAfter: '2025-04-01',
+    proposed: { childAllowance: 160000, bornOnOrAfter: '2026-09-16' }, // PROPOSAL ONLY (2026 Policy Address)
+    cap: { mpf: 18000, tvc: 60000, vhisPerPerson: 8000, hli: 100000, erce: 110000, selfEd: 100000 },
+    mpfEstimate: { pct: 5, minMonthlyIncome: 7100, maxMonthlyContribution: 1500 },
+    progressive: [
+      { width: 50000, pct: 2 }, { width: 50000, pct: 6 }, { width: 50000, pct: 10 },
+      { width: 50000, pct: 14 }, { width: Infinity, pct: 17 }
+    ],
+    standard: [{ width: 5000000, pct: 15 }, { width: Infinity, pct: 16 }]
+  });
+
+  const msg = (k, p) => ({ k, p: p || {} });
+
+  const CONDITION_KEYS = {
+    tvc: ['cond.tvc'],
+    vhis: ['cond.vhis'],
+    hli: ['cond.hli.0', 'cond.hli.1', 'cond.hli.2', 'cond.hli.3', 'cond.hli.4'],
+    selfEd: ['cond.selfEd.0', 'cond.selfEd.1']
+  };
+
+  const fmt = {
+    num(n, d) { return Number(n).toLocaleString('en-US', { maximumFractionDigits: d || 0, minimumFractionDigits: 0 }); },
+    hkd(n) { const v = Math.round(n); return (v < 0 ? '\u2212' : '') + 'HK$' + Math.abs(v).toLocaleString('en-US'); },
+    signedHkd(n) { const v = Math.round(n); return v === 0 ? 'HK$0' : (v > 0 ? '+' : '\u2212') + 'HK$' + Math.abs(v).toLocaleString('en-US'); },
+    pct(x, d) { return (x * 100).toFixed(d === undefined ? 1 : d) + '%'; }
+  };
+
+  function parseMoney(str, opts) {
+    opts = opts || {};
+    const s = String(str === undefined || str === null ? '' : str).replace(/[,\s]/g, '').replace(/^HK\$/i, '');
+    if (s === '') return opts.required ? { value: 0, error: msg('err.enter') } : { value: 0, error: null, blank: true };
+    if (!/^\d+(\.\d+)?$/.test(s)) return { value: 0, error: msg('err.digits') };
+    const v = Math.floor(parseFloat(s));
+    if (v > 1e9) return { value: 0, error: msg('err.tooLarge') };
+    return { value: v, error: null };
+  }
+
+  function isValidDate(s) {
+    if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+    const [y, m, d] = s.split('-').map(Number);
+    if (y < 1900 || y > 2100) return false;
+    const dt = new Date(Date.UTC(y, m - 1, d));
+    return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+  }
+  function ageOn(dob, on) {
+    const [y1, m1, d1] = dob.split('-').map(Number), [y2, m2, d2] = on.split('-').map(Number);
+    let a = y2 - y1; if (m2 < m1 || (m2 === m1 && d2 < d1)) a--; return a;
+  }
+
+  function estimateMpf(income) {
+    const m = income / 12, e = RULES.mpfEstimate;
+    if (m < e.minMonthlyIncome) return 0;
+    return Math.round(Math.min(m * e.pct / 100, e.maxMonthlyContribution) * 12);
+  }
+
+  function applyBands(amount, bands) {
+    let remaining = Math.max(0, amount), from = 0, total = 0; const rows = [];
+    bands.forEach((b, i) => {
+      const slice = Math.min(remaining, b.width), tax = slice * b.pct / 100;
+      rows.push({ index: i, from, width: b.width, amount: slice, pct: b.pct, tax });
+      total += tax; remaining -= slice; if (isFinite(b.width)) from += b.width;
+    });
+    return { rows, total };
+  }
+
+  function computeTax(o) {
+    const income = Math.max(0, o.income);
+    const deductionsApplied = Math.min(Math.max(0, o.deductions), income);
+    const netIncome = income - deductionsApplied;
+    const allowancesApplied = Math.min(Math.max(0, o.allowances), netIncome);
+    const nci = Math.max(0, netIncome - o.allowances);
+    const prog = applyBands(nci, RULES.progressive), std = applyBands(netIncome, RULES.standard);
+    const progressiveTax = Math.round(prog.total), standardTax = Math.round(std.total);
+    const method = standardTax < progressiveTax ? 'standard' : 'progressive';
+    return {
+      income, deductionsApplied, netIncome, allowancesApplied, nci,
+      progressive: { rows: prog.rows, tax: progressiveTax },
+      standard: { rows: std.rows, tax: standardTax },
+      tax: Math.min(progressiveTax, standardTax), method
+    };
+  }
+
+  function defaultProfile() {
+    return {
+      incomeStr: '480,000', mpfMode: 'manual', mpfStr: '18,000',
+      marital: 'single', livesWithSpouse: '', spouseIncome: '',
+      childCount: 0, children: [], childClaim: 'all', proposed: false,
+      dependants: [],
+      tvc: { amountStr: '', ok: false }, vhis: [],
+      hli: { amountStr: '', c: [false, false, false, false, false] },
+      selfEd: { amountStr: '', c: [false, false] }
+    };
+  }
+  const newDependant = () => ({ age: '', resident: false, support: '', fullYear: false, claim: 'sole', care: false, careStr: '' });
+  const newVhis = () => ({ amountStr: '', ok: false });
+
+  function evalChildren(p) {
+    const list = (p.children || []).slice(0, Math.min(p.childCount || 0, RULES.allowance.maxChildren));
+    const order = list.map((c, i) => ({ i, dob: c.dob })).filter(x => isValidDate(x.dob))
+      .sort((a, b) => (a.dob < b.dob ? -1 : a.dob > b.dob ? 1 : a.i - b.i));
+    const rank = {}; order.forEach((x, r) => { rank[x.i] = r; });
+    let usedProposal = false, proposalAvailable = false;
+    const out = list.map((c, i) => {
+      const r = { index: i, n: i + 1, status: 'pending', basic: 0, newborn: 0, note: null, proposalAvailable: false, proposalApplied: false };
+      if (!c.dob) { r.note = msg('child.noDob'); return r; }
+      if (!isValidDate(c.dob)) { r.status = 'error'; r.note = msg('child.badDate'); return r; }
+      if (c.dob > RULES.end) { r.status = 'ineligible'; r.note = msg('child.afterYear'); return r; }
+      const age = ageOn(c.dob, RULES.start);
+      if (age >= 25) { r.status = 'ineligible'; r.note = msg('child.over25'); return r; }
+      if (age >= 18 && !c.fullTime) { r.status = 'ineligible'; r.note = msg('child.needFT'); return r; }
+      let amount = RULES.allowance.child;
+      if (rank[i] >= 1 && c.dob >= RULES.proposed.bornOnOrAfter) {
+        r.proposalAvailable = true; proposalAvailable = true;
+        if (p.proposed) { amount = RULES.proposed.childAllowance; r.proposalApplied = true; usedProposal = true; }
+      }
+      r.status = 'ok'; r.basic = amount;
+      if (c.dob >= RULES.newbornBornOnOrAfter) r.newborn = amount;
+      r.note = msg('child.counted', { basic: fmt.hkd(r.basic), newborn: r.newborn ? fmt.hkd(r.newborn) : '', proposal: r.proposalApplied });
+      return r;
+    });
+    return { list: out, usedProposal, proposalAvailable };
+  }
+
+  function evalDependants(p, errors) {
+    return (p.dependants || []).map((d, i) => {
+      const n = i + 1;
+      const r = { n, status: 'pending', basic: 0, additional: 0, care: 0, note: null, careNote: null, unsupported: null };
+      if (!d.age) { r.note = msg('dep.noAge'); return r; }
+      if (d.age === 'under55') { r.status = 'ineligible'; r.note = msg('dep.under55'); return r; }
+      if (d.claim === 'shared') { r.status = 'unsupported'; r.unsupported = msg('uns.depShared', { n }); r.note = msg('dep.sharedNote'); return r; }
+      if (!d.resident) { r.status = 'ineligible'; r.note = msg('dep.notResident'); return r; }
+      if (!d.support) { r.note = msg('dep.noSupport'); return r; }
+      if (d.support === 'none') { r.status = 'ineligible'; r.note = msg('dep.noContribution'); return r; }
+      const amt = d.age === '60' ? RULES.allowance.parent60 : RULES.allowance.parent55;
+      r.status = 'ok'; r.basic = amt;
+      if (d.support === 'livesWith' && d.fullYear) r.additional = amt;
+      r.note = msg('dep.counted', { basic: fmt.hkd(r.basic), additional: r.additional ? fmt.hkd(r.additional) : '' });
+      if (d.care) {
+        const a = parseMoney(d.careStr);
+        if (a.error) errors['care' + i] = a.error;
+        else if (a.value > 0) {
+          if (d.age !== '60') r.careNote = msg('dep.careNot60');
+          else { r.care = Math.min(a.value, RULES.cap.erce); r.careNote = msg('dep.careCounted', { amt: fmt.hkd(r.care), capped: a.value > RULES.cap.erce, cap: fmt.hkd(RULES.cap.erce) }); }
+        }
+      }
+      return r;
+    });
+  }
+
+  function evalCapped(amountStr, checks, cap, errors, key) {
+    const a = parseMoney(amountStr);
+    if (a.error) { errors[key] = a.error; return { amount: 0, entered: 0, note: null }; }
+    if (a.value === 0) return { amount: 0, entered: 0, note: null };
+    if (!checks.every(Boolean)) return { amount: 0, entered: a.value, note: msg('cap.notTicked') };
+    const amount = Math.min(a.value, cap);
+    return { amount, entered: a.value, note: msg('cap.counted', { amt: fmt.hkd(amount), capped: a.value > cap, cap: fmt.hkd(cap) }) };
+  }
+
+  function calculate(p, options) {
+    options = options || {};
+    const errors = {}, unsupported = [], warnings = [], pending = [];
+
+    const inc = parseMoney(p.incomeStr, { required: true });
+    if (inc.error) errors.income = inc.error;
+    const income = inc.value || 0;
+
+    let mpfEntered = 0;
+    if (p.mpfMode === 'auto') mpfEntered = estimateMpf(income);
+    else {
+      const m = parseMoney(p.mpfStr);
+      if (m.error) errors.mpf = m.error; else mpfEntered = m.value;
+      if (!errors.mpf && !errors.income && !options.lenient && mpfEntered > income) errors.mpf = msg('err.mpfOver');
+    }
+    const mpfDeductible = Math.min(mpfEntered, RULES.cap.mpf, income);
+    if (mpfEntered > RULES.cap.mpf) warnings.push(msg('warn.mpfCap', { cap: fmt.hkd(RULES.cap.mpf) }));
+
+    const mpa = { amount: 0, status: 'none', note: null };
+    if (p.marital === 'changed') unsupported.push(msg('uns.changed'));
+    if (p.marital === 'married') {
+      if (!p.livesWithSpouse || !p.spouseIncome) { mpa.status = 'pending'; mpa.note = msg('mpa.pending'); pending.push(mpa.note); }
+      else if (p.spouseIncome === 'joint') unsupported.push(msg('uns.joint'));
+      else if (p.livesWithSpouse === 'no') { mpa.status = 'ineligible'; mpa.note = msg('mpa.noLive'); }
+      else if (p.spouseIncome === 'separate') { mpa.status = 'ineligible'; mpa.note = msg('mpa.separate'); }
+      else { mpa.status = 'ok'; mpa.amount = RULES.allowance.married; mpa.note = msg('mpa.granted'); }
+    }
+
+    const kids = evalChildren(p);
+    if ((p.childCount || 0) > 0 && p.childClaim === 'split') unsupported.push(msg('uns.childSplit'));
+    const deps = evalDependants(p, errors);
+    deps.forEach(d => { if (d.unsupported) unsupported.push(d.unsupported); });
+    kids.list.forEach(k => { if (k.status === 'pending') pending.push(msg('pending.dob', { n: k.n })); });
+
+    const dd = {};
+    dd.tvc = evalCapped(p.tvc.amountStr, [p.tvc.ok], RULES.cap.tvc, errors, 'tvc');
+    dd.vhis = (p.vhis || []).map((v, i) => evalCapped(v.amountStr, [v.ok], RULES.cap.vhisPerPerson, errors, 'vhis' + i));
+    dd.hli = evalCapped(p.hli.amountStr, p.hli.c, RULES.cap.hli, errors, 'hli');
+    dd.selfEd = evalCapped(p.selfEd.amountStr, p.selfEd.c, RULES.cap.selfEd, errors, 'selfEd');
+
+    const deductionItems = [];
+    if (mpfDeductible > 0) deductionItems.push({ key: 'mpf', label: msg('ded.mpf'), amount: mpfDeductible });
+    if (dd.tvc.amount) deductionItems.push({ key: 'tvc', label: msg('ded.tvc'), amount: dd.tvc.amount });
+    dd.vhis.forEach((v, i) => { if (v.amount) deductionItems.push({ key: 'vhis' + i, label: msg('ded.vhis', { n: i + 1 }), amount: v.amount }); });
+    if (dd.hli.amount) deductionItems.push({ key: 'hli', label: msg('ded.hli'), amount: dd.hli.amount });
+    if (dd.selfEd.amount) deductionItems.push({ key: 'selfEd', label: msg('ded.selfEd'), amount: dd.selfEd.amount });
+    deps.forEach(d => { if (d.care) deductionItems.push({ key: 'care' + d.n, label: msg('ded.care', { n: d.n }), amount: d.care }); });
+
+    const allowanceItems = [{ key: 'basic', label: msg('al.basic'), amount: RULES.allowance.basic }];
+    if (mpa.amount) allowanceItems.push({ key: 'mpa', label: msg('al.mpa'), amount: mpa.amount });
+    kids.list.forEach(k => {
+      if (k.basic) allowanceItems.push({ key: 'c' + k.index, label: msg('al.child', { n: k.n }), amount: k.basic });
+      if (k.newborn) allowanceItems.push({ key: 'n' + k.index, label: msg('al.newborn', { n: k.n }), amount: k.newborn });
+    });
+    deps.forEach(d => {
+      if (d.basic) allowanceItems.push({ key: 'd' + d.n, label: msg('al.dep', { n: d.n }), amount: d.basic });
+      if (d.additional) allowanceItems.push({ key: 'da' + d.n, label: msg('al.depAdd', { n: d.n }), amount: d.additional });
+    });
+
+    const base = {
+      errors, unsupported, warnings, pending, mpa, children: kids.list, dependants: deps, deductionDetails: dd,
+      usedProposal: kids.usedProposal, proposalAvailable: kids.proposalAvailable,
+      mpf: { entered: mpfEntered, deductible: mpfDeductible, estimated: p.mpfMode === 'auto' }
+    };
+    if (Object.keys(errors).length) return Object.assign(base, { ok: false });
+    if (unsupported.length) return Object.assign(base, { ok: false });
+
+    const totalDeductions = deductionItems.reduce((s, x) => s + x.amount, 0);
+    const totalAllowances = allowanceItems.reduce((s, x) => s + x.amount, 0);
+    const core = computeTax({ income, deductions: totalDeductions, allowances: totalAllowances });
+    const afterTax = income - core.tax, afterTaxAndMpf = afterTax - mpfEntered;
+    return Object.assign(base, core, {
+      ok: true, income, deductionItems, allowanceItems, totalDeductions, totalAllowances,
+      effectiveRate: income > 0 ? core.tax / income : 0,
+      afterTax, afterTaxAndMpf,
+      monthly: { tax: core.tax / 12, afterTax: afterTax / 12, afterTaxAndMpf: afterTaxAndMpf / 12 }
+    });
+  }
+
+  function buildInsight(a, b) {
+    const dInc = b.income - a.income;
+    if (dInc === 0) return msg('insight.none');
+    return msg('insight', { dInc, dTax: b.tax - a.tax, dAfter: b.afterTax - a.afterTax, dTake: b.afterTaxAndMpf - a.afterTaxAndMpf });
+  }
+
+  function runSelfTests() {
+    const calc = (inc, mpf) => calculate(Object.assign(defaultProfile(), { incomeStr: String(inc), mpfStr: String(mpf) }));
+    const t1 = calc(480000, 18000), t2 = calc(530000, 18000), t3 = calc(2500000, 18000), t4 = calc(145000, 0);
+    return [
+      { id: 'HK$480,000 income, HK$18,000 MPF -> NCI 317,000, tax 35,890', pass: t1.nci === 317000 && t1.tax === 35890 },
+      { id: 'HK$530,000 income -> tax 44,390', pass: t2.tax === 44390 },
+      { id: 'HK$2,500,000 income -> tax 372,300 (standard rate)', pass: t3.tax === 372300 && t3.method === 'standard' },
+      { id: 'HK$145,000 income, no MPF -> tax 0', pass: t4.tax === 0 },
+      { id: 'Simulator: +50,000 income, +8,500 tax, +41,500 after tax', pass: t2.income - t1.income === 50000 && t2.tax - t1.tax === 8500 && t2.afterTax - t1.afterTax === 41500 }
+    ];
+  }
+
+  global.TaxEngine = { RULES, CONDITION_KEYS, fmt, msg, parseMoney, isValidDate, ageOn, estimateMpf, applyBands, computeTax,
+    calculate, defaultProfile, newDependant, newVhis, buildInsight, runSelfTests };
+})(window);
+</script>
+
+<!-- ============================================================
+     I18N — one central dictionary. Every key carries BOTH languages.
+     ============================================================ -->
+<script>
+(function (global) {
+  'use strict';
+  const fmt = global.TaxEngine.fmt;
+  const D = {};
+  const add = (k, en, zh) => { D[k] = { en, zh }; };
+
+  /* ---- document / header / intro ---- */
+  add('doc.title', 'Hong Kong Salaries Tax Calculator | HK TAX INSIGHT', '香港薪俸稅計算機｜HK TAX INSIGHT');
+  add('doc.desc', 'Estimate your Hong Kong salaries tax for the 2026/27 year of assessment.', '快速估算你 2026/27 課稅年度的香港薪俸稅。');
+  add('lang.group', 'Language', '語言');
+  add('intro.title', 'Hong Kong Salaries Tax Calculator', '香港薪俸稅計算機');
+  add('intro.sub', '2026/27 Tax Year | Estimate Your Salaries Tax', '2026/27 課稅年度｜快速估算應繳稅款');
+
+  /* ---- section headings ---- */
+  add('sec.profile.title', 'Your Tax Profile', '輸入資料');
+  add('sec.results.title', 'Tax Results', '計算結果');
+  add('sec.sim.title', 'Salary Simulator', '薪金模擬');
+  add('sec.method.title', 'Methodology & Sources', '計算方法及資料來源');
+
+  /* ---- generic ---- */
+  add('opt.choose', 'Choose…', '請選擇…');
+  add('opt.yes', 'Yes', '是');
+  add('opt.no', 'No', '否');
+  add('opt.none', 'None', '沒有');
+  add('btn.remove', 'Remove', '移除');
+  add('btn.done', 'Done', '完成');
+  add('btn.reset', 'Reset all inputs', '重設所有輸入');
+  add('info.what', 'What is {label}?', '「{label}」是什麼？');
+
+  /* ---- glossary / info text ---- */
+  add('term.nci', 'Net chargeable income is what is left of your income after eligible deductions and allowances. The progressive rates are applied to this amount.', '應課稅入息實額，是你的入息減去合資格扣除項目及免稅額後的餘額。累進稅率會按此金額計算。');
+  add('term.allowance', 'An allowance is a fixed amount set by law that reduces the income you are taxed on. It is not cash you receive and it is not the same as a deduction.', '免稅額是法例訂明的固定金額，用以減少你的應課稅入息。它不是你收到的現金，亦不同於扣除項目。');
+  add('term.deduction', 'A deduction is an eligible expense or contribution that the law lets you subtract from income, usually up to a cap (for example, MPF contributions up to {cap}).', '扣除項目是法例容許從入息中減去的合資格開支或供款，通常設有上限（例如強積金供款最高可扣除 {cap}）。');
+  add('term.effective', 'Your effective tax rate is your total salaries tax divided by your annual employment income. It is lower than your top (marginal) rate.', '實際稅率是你的薪俸稅總額除以全年僱傭入息。它低於你的最高（邊際）稅率。');
+  add('term.mpf', 'The Mandatory Provident Fund is Hong Kong’s compulsory retirement scheme. Employees generally pay {pct} of relevant income, up to {max} a month.', '強制性公積金（強積金／MPF）是香港的強制性退休儲蓄計劃。僱員一般須按有關入息的 {pct} 供款，每月最高 {max}。');
+
+  /* ---- profile form ---- */
+  add('f.income', 'Annual employment income', '全年僱傭入息');
+  add('f.income.info', 'Your total salary, wages, bonuses and other employment income for 2026/27 (1 April 2026 to 31 March 2027), before any deductions.', '你在 2026/27 年度（2026年4月1日至2027年3月31日）的薪金、工資、花紅及其他僱傭入息總額，未扣除任何項目。');
+  add('f.mpf', 'Annual mandatory MPF contributions', '全年強制性強積金供款');
+  add('f.mpf.aria', 'How to set MPF contributions', '強積金供款的設定方式');
+  add('f.mpf.manual', 'Enter an amount', '自行輸入金額');
+  add('f.mpf.auto', 'Estimate from salary', '按薪金估算');
+  add('f.mpf.estAria', 'Estimated MPF contributions', '估算的強積金供款');
+  add('f.mpf.hintManual', 'Your own (employee) contributions only. Deduction is capped at {cap} a year.', '只計你本人（僱員）的供款。每年可扣除的金額上限為 {cap}。');
+  add('f.mpf.hintAuto', 'Approximation: {pct}% of salary ÷ 12, up to {max} a month, with no contribution below {min} a month. Re-estimated in the simulator.', '概約估算：薪金 ÷ 12 的 {pct}%，每月最高 {max}；月入低於 {min} 則無須供款。模擬器會按模擬薪金重新估算。');
+  add('f.marital', 'Marital status', '婚姻狀況');
+  add('mar.single', 'Single', '單身');
+  add('mar.married', 'Married', '已婚');
+  add('mar.other', 'Divorced, widowed or separated all year', '全年離婚、喪偶或分居');
+  add('mar.changed', 'Status changed during 2026/27', '2026/27 年度內婚姻狀況有變');
+  add('f.mpa.hint', '**Married person’s allowance is not automatic.** Answer these questions to check eligibility.', '**已婚人士免稅額不會自動授予。**請回答以下問題，以核對是否符合資格。');
+  add('f.lives', 'Did you live with, or financially support, your spouse during 2026/27?', '你在 2026/27 年度有否與配偶同住，或在經濟上供養配偶？');
+  add('f.spinc', 'Does your spouse have income chargeable to Hong Kong tax in 2026/27?', '你的配偶在 2026/27 年度有須繳納香港稅項的入息嗎？');
+  add('f.spinc.hint', 'Salaries, business profits or rental income.', '例如薪金、業務利潤或租金收入。');
+  add('sp.no', 'No taxable income', '沒有應課稅入息');
+  add('sp.sep', 'Yes — we will be assessed separately', '有 — 我們會分開評稅');
+  add('sp.joint', 'Yes — we want joint assessment (unsupported)', '有 — 我們希望聯合評稅（不支援）');
+  add('f.changedWarn', 'Part-year marital changes can’t be calculated reliably here.', '本計算機無法可靠地計算年內婚姻狀況改變的情況。');
+  add('f.childCount', 'Number of eligible children', '合資格子女人數');
+  add('f.childCount.info', 'Children under 18, or aged 18–24 in full-time education, whom you maintain. Enter only children for whom you will claim the full allowance (up to nine).', '你供養的18歲以下子女，或18至24歲就讀全日制教育的子女。只須輸入你會申索全額免稅額的子女（最多九名）。');
+  add('f.childDob', 'Child {n} — date of birth', '第 {n} 名子女 — 出生日期');
+  add('f.fullTime', 'This child is in full-time education.', '此子女就讀全日制教育。');
+  add('f.childClaim', 'Who claims these children’s allowances?', '誰申索這些子女的免稅額？');
+  add('f.childClaim.all', 'I claim the full allowance for every child listed', '我為所列每名子女申索全額免稅額');
+  add('f.childClaim.split', 'Shared with another taxpayer (unsupported)', '與另一名納稅人分攤（不支援）');
+  add('f.proposed', '**Preview a proposed change (off by default).** The 2026 Policy Address proposed raising the allowance to {amt} for second and later children born on or after 16 September 2026. The IRD lists this as a proposal; confirm it has been legislated before relying on it.', '**預覽建議中的改動（預設關閉）。**2026年施政報告建議，將2026年9月16日或之後出生的第二名及其後子女的免稅額增至 {amt}。稅務局將此列為建議措施；在依賴此數字前，請先確認有關修訂已獲立法。');
+  add('f.proposedAvail', 'A proposed higher allowance could apply to one of these children. Use the preview option above to see its effect.', '建議中的較高免稅額可能適用於其中一名子女。請使用上方的預覽選項查看影響。');
+  add('f.singleParent', 'Single parent allowance is not supported.', '本計算機不支援單親免稅額。');
+
+  add('acc.dep.title', 'Dependent parents and grandparents', '供養父母及祖父母');
+  add('acc.dep.sub', 'Optional — allowances for relatives you support', '選填 — 供養親屬的免稅額');
+  add('acc.other.title', 'Other allowances and deductions', '其他免稅額及扣除項目');
+  add('acc.other.sub', 'Optional — each needs its eligibility conditions ticked before it counts', '選填 — 每項須剔選所有資格條件後才會計算');
+  add('dep.hint', 'Add each parent or grandparent (including your spouse’s) you claim. Other IRD conditions may apply; this tool checks the main ones.', '請逐一加入你申索免稅額的父母或祖父母（包括配偶的父母或祖父母）。稅務局可能設有其他條件；本工具只核對主要條件。');
+  add('dep.title', 'Parent/grandparent {n}', '父母／祖父母 {n}');
+  add('dep.age', 'Age during 2026/27', '2026/27 年度內的年齡');
+  add('dep.age60', '60 or above ({amt})', '60歲或以上（{amt}）');
+  add('dep.age55', '55–59 ({amt})', '55至59歲（{amt}）');
+  add('dep.ageU55', 'Under 55', '55歲以下');
+  add('dep.resident', 'This person is ordinarily resident in Hong Kong.', '此人通常居於香港。');
+  add('dep.support', 'How do you support them?', '你如何供養此人？');
+  add('dep.sup.lives', 'They lived with me or my spouse, free of rent and rates', '此人與我或配偶同住，無須繳付租金及差餉');
+  add('dep.sup.contrib', 'They did not live with us, but we contributed at least HK$2,000 in money', '此人沒有與我們同住，但我們以金錢供款至少 HK$2,000');
+  add('dep.sup.none', 'Neither', '兩者皆非');
+  add('dep.fullYear', 'They lived with me continuously throughout the whole year (additional allowance).', '此人整個年度持續與我同住（可獲額外免稅額）。');
+  add('dep.claim', 'Who claims for this person?', '誰為此人申索免稅額？');
+  add('dep.claim.sole', 'Only me (or my spouse)', '只有我（或我的配偶）');
+  add('dep.claim.shared', 'Shared with other taxpayers, e.g. siblings (unsupported)', '與其他納稅人（例如兄弟姊妹）分攤（不支援）');
+  add('dep.care', 'They live in a residential care home and I paid fees for them (deduction, up to {cap} per dependant).', '此人入住安老院舍，而我已為其繳付費用（扣除項目，每名受供養人上限 {cap}）。');
+  add('dep.careAmt', 'Care-home fees you paid in 2026/27', '你在 2026/27 年度繳付的安老院舍費用');
+  add('btn.addDep', '+ Add a parent or grandparent', '+ 新增父母或祖父母');
+  add('card.tvc', 'Voluntary MPF (TVC) and qualifying annuity premiums', '可扣稅自願性供款（TVC）及合資格年金保費');
+  add('card.vhis', 'Voluntary Health Insurance Scheme premiums', '自願醫保計劃保費');
+  add('card.hli', 'Home loan interest', '居所貸款利息');
+  add('card.selfEd', 'Self-education expenses', '自我進修開支');
+  add('cap.label', 'Cap {amt}', '上限 {amt}');
+  add('cap.perPerson', 'Cap {amt} per insured person', '每名受保人上限 {amt}');
+  add('ded.paid', 'Amount paid in 2026/27', '你在 2026/27 年度已繳付的金額');
+  add('ded.premium', 'Premium paid in 2026/27', '2026/27 年度已繳付的保費');
+  add('ded.insured', 'Insured person {n}', '第 {n} 名受保人');
+  add('btn.addInsured', '+ Add an insured person', '+ 新增受保人');
+  add('ded.hliAmt', 'Your share of interest paid in 2026/27', '你在 2026/27 年度所付利息中屬於你的部分');
+  add('ded.hliExtra', 'The additional HK$20,000 ceiling for families with children born on or after 25 October 2023 is not supported.', '本計算機不支援就2023年10月25日或之後出生子女的家庭而設的額外 HK$20,000 扣除上限。');
+  add('ded.selfEdAmt', 'Course fees paid in 2026/27', '你在 2026/27 年度繳付的課程費用');
+  add('ded.unsupported', 'Not supported: domestic rent, charitable donations, outgoings and expenses, elderly care for relatives other than dependants entered above, AR service expenses, and the single parent, sibling and disability allowances.', '不支援：居所租金、慈善捐款、支出及開支、上文所輸入受供養人以外親屬的安老照顧開支、AR 服務開支，以及單親、供養兄弟姊妹和傷殘免稅額。');
+  add('cond.tvc', 'I am the holder of the tax-deductible MPF voluntary contribution (TVC) account, and/or the annuitant or policy owner of a qualifying deferred annuity, and the amount was paid in 2026/27.', '我是可扣稅自願性供款（TVC）賬戶的持有人，及／或合資格延期年金的年金受益人或保單持有人，而有關款項已在 2026/27 年度繳付。');
+  add('cond.vhis', 'The policy is a certified Voluntary Health Insurance Scheme (VHIS) plan, the premium was paid in 2026/27, and the insured person is someone the IRD accepts (for example me, my spouse, child, parent or grandparent).', '此保單是經認證的自願醫保計劃（VHIS）產品，保費已在 2026/27 年度繳付，而受保人是稅務局接納的人士（例如本人、配偶、子女、父母或祖父母）。');
+  add('cond.hli.0', 'The property is in Hong Kong and is my place of residence.', '該物業位於香港，並為我的居所。');
+  add('cond.hli.1', 'I (or my spouse) own the property, and the amount entered is only my share of interest actually paid in 2026/27.', '該物業由我（或我的配偶）擁有，而所輸入的金額只是我在 2026/27 年度實際支付利息中屬於我的部分。');
+  add('cond.hli.2', 'The loan is secured by a mortgage or charge over the property, was used to acquire it, and was borrowed from an eligible lender.', '貸款以該物業的按揭或押記作抵押，用作購買該物業，並且是向合資格的貸款人借取。');
+  add('cond.hli.3', 'I have not used up the maximum number of years of home loan interest deduction.', '我尚未用盡居所貸款利息的最高可扣除年期。');
+  add('cond.hli.4', 'The same interest is not also being claimed by another taxpayer.', '同一筆利息沒有被其他納稅人同時申索。');
+  add('cond.selfEd.0', 'The course is a prescribed course from an eligible provider and is related to my current employment.', '該課程是由合資格機構提供的訂明課程，並與我現時的工作有關。');
+  add('cond.selfEd.1', 'I paid the fees myself in 2026/27 and have not been reimbursed (for example by my employer).', '我已在 2026/27 年度自行繳付費用，並未獲得償還（例如由僱主償還）。');
+  add('live.est', 'Estimated annual salaries tax:', '估計全年薪俸稅：');
+  add('live.fix', 'Complete or fix the inputs above to see an estimate.', '請完成或修正上方的輸入，以查看估算結果。');
+  add('live.see', 'See full results ↓', '查看完整結果 ↓');
+
+  /* ---- validation / engine messages ---- */
+  add('err.enter', 'Enter an amount.', '請輸入金額。');
+  add('err.digits', 'Enter a number of zero or more, using digits only (for example 480,000).', '請輸入大於或等於零的數字，只可使用數字（例如 480,000）。');
+  add('err.tooLarge', 'That amount is too large for this calculator.', '金額過大，本計算機無法處理。');
+  add('err.mpfOver', 'MPF contributions cannot be more than your annual income.', '強積金供款不可高於你的全年收入。');
+  add('warn.mpfCap', 'Only {cap} of your MPF contributions is tax-deductible; the rest does not reduce your tax.', '你的強積金供款中只有 {cap} 可獲扣稅，餘額不會減少你的稅款。');
+  add('uns.changed', 'Your marital status changed during 2026/27 (part-year marriage, divorce or widowhood).', '你的婚姻狀況在 2026/27 年度內有所改變（年內結婚、離婚或喪偶）。');
+  add('uns.joint', 'Joint assessment, or any claim that relies on your spouse’s income or allowances.', '聯合評稅，或任何須依據配偶入息或免稅額的申索。');
+  add('uns.childSplit', 'Child allowances split with another taxpayer (apportionment is not supported).', '與另一名納稅人分攤子女免稅額（本計算機不支援分攤）。');
+  add('uns.depShared', 'Parent/grandparent {n}: allowance shared with other claimants (apportionment is not supported).', '父母／祖父母 {n}：免稅額由其他申索人分攤（本計算機不支援分攤）。');
+  add('mpa.pending', 'Answer both spouse questions to see whether the married person’s allowance applies. Not counted yet.', '請回答兩條有關配偶的問題，以確定是否適用已婚人士免稅額。暫未計算。');
+  add('mpa.noLive', 'Not granted: you neither lived with nor financially supported your spouse.', '不獲授予：你既沒有與配偶同住，亦沒有在經濟上供養配偶。');
+  add('mpa.separate', 'Not granted under separate assessment when your spouse has taxable income. Joint assessment might lower your household’s tax but is not calculated here.', '如配偶有應課稅入息並選擇分開評稅，則不獲授予已婚人士免稅額。聯合評稅或可降低家庭的稅款，但本計算機並無計算。');
+  add('mpa.granted', 'Granted: you live with or support your spouse, who has no taxable income.', '已授予：你與配偶同住或供養配偶，而配偶並無應課稅入息。');
+  add('pending.dob', 'Child {n}: date of birth needed.', '第 {n} 名子女：需要提供出生日期。');
+  add('child.noDob', 'Enter a date of birth to check eligibility. Not counted yet.', '請輸入出生日期以核對資格。暫未計算。');
+  add('child.badDate', 'Enter a valid date.', '請輸入有效日期。');
+  add('child.afterYear', 'Born after 31 March 2027, so no allowance for 2026/27.', '於2027年3月31日後出生，2026/27 年度不可獲得免稅額。');
+  add('child.over25', 'Aged 25 or over at the start of the year: not eligible (allowances for disabled children are not supported).', '課稅年度開始時已年滿25歲：不符合資格（本計算機不支援傷殘子女的免稅額）。');
+  add('child.needFT', 'Aged 18–24: eligible only if in full-time education. Tick the box if that applies.', '年齡18至24歲：須就讀全日制教育才符合資格。如適用，請剔選方格。');
+  add('child.counted',
+    p => 'Counted: ' + p.basic + (p.newborn ? ' + ' + p.newborn + ' additional (first two years after birth)' : '') + (p.proposal ? ' — proposed rate' : '') + '.',
+    p => '已計算：' + p.basic + (p.newborn ? ' + 額外 ' + p.newborn + '（出生後首兩年）' : '') + (p.proposal ? ' — 建議稅率' : '') + '。');
+  add('dep.noAge', 'Choose an age group. Not counted yet.', '請選擇年齡組別。暫未計算。');
+  add('dep.under55', 'Under 55: only eligible if entitled to a Government Disability Allowance, which is not supported here. Not counted.', '55歲以下：只有領取政府傷殘津貼的人士才符合資格，本計算機不支援此情況。不予計算。');
+  add('dep.sharedNote', 'Sharing this allowance with other taxpayers is not supported.', '本計算機不支援與其他納稅人分攤此免稅額。');
+  add('dep.notResident', 'Not counted: the person must be ordinarily resident in Hong Kong. Tick the box if so.', '不予計算：此人須通常居於香港。如是，請剔選方格。');
+  add('dep.noSupport', 'Say how you support this person. Not counted yet.', '請說明你如何供養此人。暫未計算。');
+  add('dep.noContribution', 'Not counted: they must live with you or you must contribute at least HK$2,000 to their maintenance.', '不予計算：此人須與你同住，或你須為其生活費供款至少 HK$2,000。');
+  add('dep.counted',
+    p => 'Counted: ' + p.basic + (p.additional ? ' + ' + p.additional + ' additional (lived with you all year)' : '') + '.',
+    p => '已計算：' + p.basic + (p.additional ? ' + 額外 ' + p.additional + '（全年與你同住）' : '') + '。');
+  add('dep.careNot60', 'Care-home deduction not counted: this calculator only supports it for dependants aged 60 or over.', '未計入安老院舍開支扣除：本計算機只支援60歲或以上的受供養人。');
+  add('dep.careCounted',
+    p => 'Counted: ' + p.amt + (p.capped ? ' (capped at ' + p.cap + ' per dependant)' : '') + '.',
+    p => '已計算：' + p.amt + (p.capped ? '（每名受供養人上限為 ' + p.cap + '）' : '') + '。');
+  add('cap.notTicked', 'Not counted: tick every eligibility condition to include this deduction.', '不予計算：請剔選所有資格條件，才可計入此扣除項目。');
+  add('cap.counted',
+    p => 'Counted: ' + p.amt + (p.capped ? ' (capped at ' + p.cap + ')' : '') + '.',
+    p => '已計算：' + p.amt + (p.capped ? '（上限為 ' + p.cap + '）' : '') + '。');
+  add('ded.mpf', 'Mandatory MPF contributions', '強制性強積金供款');
+  add('ded.tvc', 'Voluntary MPF (TVC) / qualifying annuity premiums', '可扣稅自願性供款（TVC）／合資格年金保費');
+  add('ded.vhis', 'VHIS premium — insured person {n}', '自願醫保保費 — 第 {n} 名受保人');
+  add('ded.hli', 'Home loan interest', '居所貸款利息');
+  add('ded.selfEd', 'Self-education expenses', '自我進修開支');
+  add('ded.care', 'Elderly residential care — Parent/grandparent {n}', '安老院舍住宿照顧 — 父母／祖父母 {n}');
+  add('al.basic', 'Basic allowance', '基本免稅額');
+  add('al.mpa', 'Married person’s allowance', '已婚人士免稅額');
+  add('al.child', 'Child {n} — child allowance', '第 {n} 名子女 — 子女免稅額');
+  add('al.newborn', 'Child {n} — additional allowance (first two years)', '第 {n} 名子女 — 額外免稅額（首兩年）');
+  add('al.dep', 'Parent/grandparent {n} — dependent allowance', '父母／祖父母 {n} — 供養免稅額');
+  add('al.depAdd', 'Parent/grandparent {n} — additional (living with you)', '父母／祖父母 {n} — 額外免稅額（與你同住）');
+
+  /* ---- results ---- */
+  add('blk.uns', 'This situation can’t be calculated reliably, so no estimate is shown.', '此情況無法可靠地計算，因此不顯示估算結果。');
+  add('blk.adviser', 'Please use the Inland Revenue Department’s own guidance or a tax adviser.', '請參閱稅務局的指引或諮詢稅務顧問。');
+  add('blk.fix', 'Please fix these inputs to see your estimate:', '請修正以下輸入，以查看你的估算結果：');
+  add('res.eyebrow', 'Estimated Annual Salaries Tax · {year}', '估計全年薪俸稅 · {year}');
+  add('res.perMonth', '{amt} per month', '每月 {amt}');
+  add('res.sub', 'About {mo}', '約{mo}');
+  add('chip.prog', 'Progressive rates (on net chargeable income)', '累進稅率（按應課稅入息實額計算）');
+  add('chip.std', 'Standard rate (on net income before allowances)', '標準稅率（按未扣除免稅額的淨入息計算）');
+  add('chip.applies', 'Applies', '適用');
+  add('res.lower', 'You pay the lower of the two.', '你只需繳付兩者中較低的金額。');
+  add('res.same', 'Both methods give the same amount.', '兩種方法計算出的金額相同。');
+  add('res.prop', '**Includes a proposed, not-yet-verified change.** This estimate uses the proposed {amt} child allowance from the 2026 Policy Address. Switch the preview off to see the current-law figure.', '**包含尚未核實的建議改動。**此估算採用2026年施政報告建議的 {amt} 子女免稅額。關閉預覽即可查看按現行法例計算的數字。');
+  add('res.pend', 'Some answers are still missing, so these items are not counted yet:', '部分答案尚未提供，以下項目暫未計算：');
+  add('st.eff', 'Effective tax rate', '實際稅率');
+  add('st.nci', 'Net chargeable income', '應課稅入息實額');
+  add('st.after', 'Income after salaries tax', '繳付薪俸稅後的收入');
+  add('st.afterMpf', 'Income after tax and MPF', '繳稅及強積金供款後的收入');
+  add('st.afterMpf.sub', '{mo} · after {mpf} employee MPF', '{mo} · 已扣除僱員強積金 {mpf}');
+  add('st.al', 'Total eligible allowances', '合資格免稅額總額');
+  add('st.ded', 'Total eligible deductions', '合資格扣除項目總額');
+  add('ch1.title', 'How much of your income goes to salaries tax?', '你的收入有多少用於繳付薪俸稅？');
+  add('ch1.cap', 'Percentage of annual employment income. MPF is not counted as tax.', '佔全年僱傭入息的百分比。強積金不計作稅款。');
+  add('ch1.aria', 'Salaries tax is {tax} and income remaining after tax is {rem}, out of {inc}', '薪俸稅為 {tax}，稅後剩餘收入為 {rem}，總收入為 {inc}');
+  add('seg.tax', 'Salaries tax', '薪俸稅');
+  add('seg.remain', 'Remaining after salaries tax', '繳付薪俸稅後的餘額');
+  add('seg.remainLong', 'Income remaining after salaries tax', '繳付薪俸稅後剩餘的收入');
+  add('legend.ofIncome', '({pct} of income)', '（佔收入 {pct}）');
+  add('ch2.title', 'How your income becomes taxable', '你的收入如何變成應課稅入息');
+  add('ch2.cap', 'Percentage of annual employment income. Deductions and allowances reduce the amount taxed; they are not payments.', '佔全年僱傭入息的百分比。扣除項目及免稅額只會減少被課稅的金額，並非付款。');
+  add('ch2.aria', 'Of {inc} income, deductions {ded}, allowances {al}, net chargeable income {nci}', '在 {inc} 的收入中，扣除項目 {ded}，免稅額 {al}，應課稅入息實額 {nci}');
+  add('ch2.std', 'The standard rate applies here, so tax is charged on net income before allowances ({net}), not on net chargeable income.', '此情況適用標準稅率，因此稅款按未扣除免稅額的淨入息（{net}）計算，而非按應課稅入息實額計算。');
+  add('seg.ded', 'Deductions applied', '已應用的扣除項目');
+  add('seg.al', 'Allowances applied', '已應用的免稅額');
+  add('seg.nci', 'Net chargeable income', '應課稅入息實額');
+  add('acc.how', 'How your tax is calculated', '你的稅款如何計算');
+  add('step1.h', 'Start with annual employment income', '由全年僱傭入息開始');
+  add('step1.row', 'Annual employment income', '全年僱傭入息');
+  add('step2.h', 'Subtract eligible deductions', '減去合資格扣除項目');
+  add('step2.none', 'No deductions', '沒有扣除項目');
+  add('step2.net', 'Net income (before allowances)', '淨入息（未扣除免稅額）');
+  add('step3.h', 'Subtract eligible allowances (result never below zero)', '減去合資格免稅額（結果最低為零）');
+  add('step3.nci', 'Net chargeable income', '應課稅入息實額');
+  add('step4.h', 'Progressive rates on net chargeable income', '按應課稅入息實額計算累進稅率');
+  add('step5.h', 'Standard rate on net income before allowances', '按未扣除免稅額的淨入息計算標準稅率');
+  add('step6.h', 'Apply the lower amount', '採用較低的金額');
+  add('step6.final', 'Estimated salaries tax ({method})', '估計薪俸稅（{method}）');
+  add('method.std', 'standard rate', '標準稅率');
+  add('method.prog', 'progressive rates', '累進稅率');
+  add('step6.noRed', 'No one-off tax reduction is applied for 2026/27.', '2026/27 年度不會套用一次性稅款寬減。');
+  add('bt.band', 'Band', '級距');
+  add('bt.amount', 'Amount in band', '級距內金額');
+  add('bt.rate', 'Rate', '稅率');
+  add('bt.tax', 'Tax', '稅款');
+  add('bt.first', 'First {amt}', '首 {amt}');
+  add('bt.next', 'Next {amt}', '其後 {amt}');
+  add('bt.rest', 'Remainder', '餘額');
+  add('bt.total', 'Total (rounded to nearest HK$)', '總計（四捨五入至最接近的港元）');
+
+  /* ---- simulator ---- */
+  add('sim.fix', 'Fix the inputs above (or resolve the unsupported situation) to use the simulator.', '請修正上方的輸入（或處理不支援的情況），才能使用模擬器。');
+  add('insight.none', 'Move the slider or type a salary to see how a change would affect your tax.', '拖動滑桿或輸入薪金，看看改變會如何影響你的稅款。');
+  add('insight',
+    p => {
+      const { dInc, dTax, dAfter, dTake } = p, up = dInc > 0, H = fmt.hkd, A = Math.abs;
+      let s = 'If your annual salary ' + (up ? 'increases' : 'decreases') + ' by ' + H(A(dInc)) + ', ';
+      if (dTax === 0) s += 'your estimated tax does not change, so your income after tax ' + (up ? 'rises' : 'falls') + ' by ' + H(A(dAfter)) + '.';
+      else if (dTax > 0) s += 'your estimated tax increases by ' + H(dTax) + ', ' + (dAfter >= 0 ? 'leaving you with ' + H(dAfter) + ' more after tax.' : 'which leaves you ' + H(-dAfter) + ' worse off after tax.');
+      else s += 'your estimated tax falls by ' + H(-dTax) + ', ' + (dAfter < 0 ? 'so your income after tax falls by ' + H(-dAfter) + '.' : 'leaving you with ' + H(dAfter) + ' more after tax.');
+      if (Math.round(dTake) !== Math.round(dAfter)) s += ' After employee MPF, your take-home pay changes by ' + fmt.signedHkd(dTake) + '.';
+      return s;
+    },
+    p => {
+      const { dInc, dTax, dAfter, dTake } = p, up = dInc > 0, H = fmt.hkd, A = Math.abs;
+      let s = '如果你的全年薪金' + (up ? '增加' : '減少') + ' ' + H(A(dInc)) + '，';
+      if (dTax === 0) s += '估計稅款不變，稅後收入因此' + (up ? '增加' : '減少') + ' ' + H(A(dAfter)) + '。';
+      else if (dTax > 0) s += '估計稅款將增加 ' + H(dTax) + '，' + (dAfter >= 0 ? '稅後收入多出 ' + H(dAfter) + '。' : '稅後收入反而減少 ' + H(-dAfter) + '。');
+      else s += '估計稅款將減少 ' + H(-dTax) + '，' + (dAfter < 0 ? '稅後收入減少 ' + H(-dAfter) + '。' : '稅後收入多出 ' + H(dAfter) + '。');
+      if (Math.round(dTake) !== Math.round(dAfter)) s += '扣除僱員強積金供款後，實得收入變動 ' + fmt.signedHkd(dTake) + '。';
+      return s;
+    });
+  add('sim.share.up', 'Share of the increase kept after additional tax', '加薪在扣除額外稅款後保留的比例');
+  add('sim.share.down', 'Share of the pay cut cushioned by lower tax', '減薪中由稅款減少所抵銷的比例');
+  add('sim.adjust', 'Adjust your annual salary', '調整你的全年薪金');
+  add('sim.sliderText', '{amt} change', '變動 {amt}');
+  add('sim.type', 'Or type a simulated annual salary', '或直接輸入模擬的全年薪金');
+  add('btn.simReset', 'Reset simulator', '重設模擬器');
+  add('sim.assume.manual', 'Only salary changes. Allowances, other deductions and your entered MPF ({mpf}) stay the same.', '只有薪金改變。免稅額、其他扣除項目及你輸入的強積金供款（{mpf}）維持不變。');
+  add('sim.assume.auto', 'Only salary changes. Allowances and other deductions stay the same; MPF is re-estimated at the simulated salary.', '只有薪金改變。免稅額及其他扣除項目維持不變；強積金會按模擬薪金重新估算。');
+  add('sim.col.metric', 'Metric', '項目');
+  add('sim.col.cur', 'Current salary', '目前薪金');
+  add('sim.col.sim', 'Simulated salary', '模擬薪金');
+  add('sim.r.income', 'Annual income', '全年收入');
+  add('sim.r.tax', 'Annual salaries tax', '全年薪俸稅');
+  add('sim.r.eff', 'Effective tax rate', '實際稅率');
+  add('sim.r.after', 'After-tax income', '稅後收入');
+  add('sim.r.afterMpf', 'After tax and MPF', '繳稅及強積金後');
+  add('sim.c1.title', 'Tax and income left after tax', '稅款與稅後收入');
+  add('sim.cmp.cur', 'Current salary', '目前薪金');
+  add('sim.cmp.sim', 'Simulated salary', '模擬薪金');
+  add('sim.cmp.aria', '{label}: tax {tax}, remaining after tax {after}', '{label}：稅款 {tax}，稅後剩餘 {after}');
+  add('sim.cmp.cap', 'Bar length is relative to the higher salary; the split shows tax versus income left after tax.', '橫條長度以較高的薪金為準；分割部分顯示稅款與稅後剩餘收入。');
+  add('sim.c2.title', 'Your tax across salary levels', '不同薪金水平下的稅款');
+  add('sim.c2.cap', 'Tax at different salaries, using your own allowances and deductions. Orange marks the range between your two salaries.', '按你本身的免稅額及扣除項目計算不同薪金下的稅款。橙色部分為兩個薪金之間的範圍。');
+  add('sim.c2.aria', 'Line chart of annual salaries tax against annual salary. Current salary {cur} pays {curTax}; simulated salary {sim} pays {simTax}.', '全年薪俸稅對全年薪金的折線圖。目前薪金 {cur} 的稅款為 {curTax}；模擬薪金 {sim} 的稅款為 {simTax}。');
+  add('sim.c2.axes', 'Horizontal: annual income (HK$). Vertical: annual tax (HK$).', '橫軸：全年入息（HK$）。縱軸：全年稅款（HK$）。');
+  add('sim.c2.tip', '{label}: income {inc}, tax {tax}', '{label}：收入 {inc}，稅款 {tax}');
+
+  /* ---- methodology & sources (collapsed) ---- */
+  add('m.method', 'Tax is the lower of two amounts: progressive rates on net chargeable income (income less eligible deductions and allowances), or the standard rate on net income before allowances. The result is rounded to the nearest HK$ and uses the 2026/27 rates and allowances.', '稅款為以下兩者中較低者：按應課稅入息實額（入息減合資格扣除項目及免稅額）計算的累進稅率稅款，或按未扣除免稅額的淨入息計算的標準稅率稅款。結果四捨五入至最接近的港元，並採用 2026/27 年度的稅率及免稅額。');
+  add('m.source', 'Source: Hong Kong Inland Revenue Department (IRD)', '資料來源：香港稅務局（IRD）');
+  add('m.link', 'Allowances, Deductions and Tax Rate Table (PDF)', '免稅額及稅率表（PDF，中英對照）');
+  add('m.url', 'https://www.ird.gov.hk/eng/pdf/pam61e.pdf', 'https://www.ird.gov.hk/eng/pdf/ir1243.pdf');
+  add('m.limits', 'Estimates only, not tax advice. Not supported: joint or personal assessment, allowances shared with other taxpayers, part-year changes in status or residence, non-employment income, and some deductions (e.g. domestic rent, donations). Check current IRD guidance before filing. This is an independent tool, not affiliated with the IRD, the HKSAR Government or Reuters.', '結果只屬估算，並不構成稅務意見。不支援：聯合評稅或個人入息課稅、與其他納稅人分攤的免稅額、年內婚姻或居港狀況改變、非僱傭入息，以及部分扣除項目（例如居所租金、捐款）。提交報稅表前請查閱稅務局最新指引。本工具為獨立項目，與稅務局、香港特別行政區政府或路透社並無關聯。');
+
+  const LANG_ATTR = { zh: 'zh-Hant-HK', en: 'en' };
+
+  function make(lang) {
+    const t = (k, p) => {
+      const e = D[k];
+      if (!e) { if (global.console) console.warn('Missing i18n key:', k); return k; }
+      const v = e[lang];
+      if (typeof v === 'function') return v(p || {});
+      return String(v).replace(/\{(\w+)\}/g, (m, n) => (p && p[n] !== undefined ? p[n] : m));
+    };
+    const tr = m => (m === null || m === undefined ? '' : typeof m === 'string' ? m : t(m.k, m.p));
+    return { t, tr };
+  }
+
+  /* Verifies both languages exist for every key and that {placeholders} match. */
+  function audit() {
+    const problems = []; const keys = Object.keys(D);
+    const ph = s => (String(s).match(/\{\w+\}/g) || []).sort().join(',');
+    keys.forEach(k => {
+      const e = D[k];
+      if (e.en === undefined || e.en === '' || e.zh === undefined || e.zh === '') { problems.push(k + ': missing language'); return; }
+      if (typeof e.en !== typeof e.zh) { problems.push(k + ': type mismatch'); return; }
+      if (typeof e.en === 'string' && ph(e.en) !== ph(e.zh)) problems.push(k + ': placeholder mismatch');
+    });
+    return { total: keys.length, problems };
+  }
+
+  global.I18N = { D, make, audit, LANG_ATTR };
+})(window);
+</script>
+
+<!-- ============================================================
+     PRESENTATION — React components
+     ============================================================ -->
+<script type="text/babel">
+const { useState, useMemo, useEffect, useRef, useId } = React;
+const E = TaxEngine, R = E.RULES, fmt = E.fmt;
+
+const I18nCtx = React.createContext(null);
+const useI18n = () => React.useContext(I18nCtx);
+
+function getInitialLang() {
+  try { const v = window.localStorage.getItem('hktax-lang'); if (v === 'zh' || v === 'en') return v; } catch (e) {}
+  return 'zh';
+}
+
+function Rich({ text }) {
+  const parts = String(text).split('**');
+  return <>{parts.map((s, i) => (i % 2 ? <strong key={i}>{s}</strong> : <React.Fragment key={i}>{s}</React.Fragment>))}</>;
+}
+
+function useWidth() {
+  const ref = useRef(null); const [w, setW] = useState(0);
+  useEffect(() => {
+    const el = ref.current; if (!el) return;
+    const update = () => setW(el.clientWidth); update();
+    if (window.ResizeObserver) { const ro = new ResizeObserver(update); ro.observe(el); return () => ro.disconnect(); }
+    window.addEventListener('resize', update); return () => window.removeEventListener('resize', update);
+  }, []);
+  return [ref, w];
+}
+
+/* ---------- reusable form pieces ---------- */
+function LabelInfo({ htmlFor, label, info }) {
+  const { t } = useI18n();
+  const [open, setOpen] = useState(false); const id = useId();
+  return (<div>
+    <div className="labelRow">
+      {htmlFor ? <label htmlFor={htmlFor}>{label}</label> : <span className="lbl">{label}</span>}
+      {info && <button type="button" className="infoBtn" aria-expanded={open} aria-controls={id} aria-label={t('info.what', { label })} title={label} onClick={() => setOpen(o => !o)}>?</button>}
+    </div>
+    {info && open && <p className="info" id={id}>{info}</p>}
+  </div>);
+}
+function Field({ id, label, info, hint, error, children }) {
+  const { tr } = useI18n();
+  return (<div className="field">
+    <LabelInfo htmlFor={id} label={label} info={info} />
+    {hint && <p className="hint">{hint}</p>}
+    {children}
+    {error && <p className="error" role="alert">{tr(error)}</p>}
+  </div>);
+}
+function MoneyInput({ id, value, onChange, disabled, invalid, placeholder }) {
+  return (<div className={'money' + (invalid ? ' invalid' : '')}>
+    <span className="prefix" aria-hidden="true">HK$</span>
+    <input id={id} type="text" inputMode="numeric" autoComplete="off" placeholder={placeholder || '0'} value={value} disabled={disabled}
+      aria-invalid={invalid ? 'true' : undefined}
+      onChange={e => onChange(e.target.value)}
+      onBlur={() => { const r = E.parseMoney(value); if (!r.error && !r.blank) onChange(r.value.toLocaleString('en-US')); }} />
+  </div>);
+}
+function Segmented({ name, label, options, value, onChange }) {
+  return (<div className="segmented" role="radiogroup" aria-label={label}>
+    {options.map(o => (<label key={o.value} className={'segOpt' + (value === o.value ? ' on' : '')}>
+      <input type="radio" name={name} value={o.value} checked={value === o.value} onChange={() => onChange(o.value)} />
+      <span>{o.label}</span>
+    </label>))}
+  </div>);
+}
+function Check({ checked, onChange, children }) {
+  return (<label className="check"><input type="checkbox" checked={!!checked} onChange={e => onChange(e.target.checked)} /><span>{children}</span></label>);
+}
+function Select({ id, value, onChange, options }) {
+  return (<select id={id} value={value} onChange={e => onChange(e.target.value)}>
+    {options.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
+  </select>);
+}
+function Accordion({ title, subtitle, badge, level, children }) {
+  const [open, setOpen] = useState(false); const id = useId();
+  const H = level === 2 ? 'h2' : 'h3';
+  return (<div className="acc">
+    <H><button type="button" className="accBtn" aria-expanded={open} aria-controls={id} onClick={() => setOpen(o => !o)}>
+      <span><span>{title}</span>{badge ? <span className="badge">{badge}</span> : null}{subtitle && <span className="accSub">{subtitle}</span>}</span>
+      <span className="chev" aria-hidden="true">+</span>
+    </button></H>
+    <div className={'accWrap' + (open ? ' open' : '')}><div className="accInner" id={id}><div className="accPad">{children}</div></div></div>
+  </div>);
+}
+function Section({ id, title, alt, first, children }) {
+  return (<section className={'sec' + (alt ? ' alt' : '') + (first ? ' first' : '')} id={id} aria-labelledby={id + '-h'}>
+    <div className="wrap">
+      <header className="secHead"><h2 id={id + '-h'}>{title}</h2></header>
+      {children}
+    </div>
+  </section>);
+}
+
+/* ---------- language switcher ---------- */
+function LangSwitch({ lang, setLang }) {
+  const { t } = useI18n();
+  return (<div className="langSwitch" role="group" aria-label={t('lang.group')}>
+    <button type="button" lang="zh-Hant-HK" aria-pressed={lang === 'zh'} onClick={() => setLang('zh')}>繁體中文</button>
+    <span className="sep" aria-hidden="true">|</span>
+    <button type="button" lang="en" aria-label="English" aria-pressed={lang === 'en'} onClick={() => setLang('en')}>EN</button>
+  </div>);
+}
+
+/* ---------- charts ---------- */
+function StackedBar({ segments, total, ariaLabel }) {
+  const { t } = useI18n();
+  return (<div>
+    <div className="bar" role="img" aria-label={ariaLabel}>
+      {segments.map(s => { const w = total > 0 ? Math.max(0, s.value) / total * 100 : 0;
+        return <div key={s.key} className="barSeg" title={s.label + ': ' + fmt.hkd(s.value) + ' (' + w.toFixed(1) + '%)'} style={{ width: w + '%', background: s.color, color: s.ink || '#202020' }}>{w >= 15 ? w.toFixed(1) + '%' : ''}</div>; })}
+    </div>
+    <ul className="legend">
+      {segments.map(s => (<li key={s.key}><i style={{ background: s.color }} /><span>{s.label}</span><strong>{fmt.hkd(s.value)}</strong>
+        <span className="muted">{t('legend.ofIncome', { pct: total > 0 ? fmt.pct(s.value / total) : '0.0%' })}</span></li>))}
+    </ul>
+  </div>);
+}
+
+function CompareBars({ base, sim }) {
+  const { t } = useI18n();
+  const max = Math.max(base.income, sim.income, 1);
+  const rows = [[t('sim.cmp.cur'), base], [t('sim.cmp.sim'), sim]];
+  return (<div>
+    {rows.map(([label, r]) => (<div className="cmpRow" key={label}>
+      <div className="cmpHead"><strong>{label}</strong><span>{fmt.hkd(r.income)}</span></div>
+      <div style={{ width: (r.income / max * 100) + '%', transition: 'width .4s ease' }}>
+        <div className="bar" role="img" aria-label={t('sim.cmp.aria', { label, tax: fmt.hkd(r.tax), after: fmt.hkd(r.afterTax) })}>
+          <div className="barSeg" title={t('seg.tax') + ': ' + fmt.hkd(r.tax) + ' (' + fmt.pct(r.effectiveRate) + ')'} style={{ width: (r.income > 0 ? r.tax / r.income * 100 : 0) + '%', background: 'var(--accent)' }} />
+          <div className="barSeg" title={t('seg.remainLong') + ': ' + fmt.hkd(r.afterTax)} style={{ width: (r.income > 0 ? r.afterTax / r.income * 100 : 0) + '%', background: 'var(--grey1)' }} />
+        </div>
+      </div>
+    </div>))}
+    <ul className="legend"><li><i style={{ background: 'var(--accent)' }} /> {t('seg.tax')}</li><li><i style={{ background: 'var(--grey1)' }} /> {t('seg.remainLong')}</li></ul>
+    <p className="chartCap" style={{ marginTop: 8 }}>{t('sim.cmp.cap')}</p>
+  </div>);
+}
+
+function TaxCurve({ p, base, sim }) {
+  const { t, lang } = useI18n();
+  const [ref, w] = useWidth();
+  const pts = useMemo(() => {
+    const hi = Math.max(base.income, sim.income), lo = Math.min(base.income, sim.income);
+    const pad = Math.max(100000, hi * 0.25), x0 = Math.max(0, lo - pad), x1 = hi + pad;
+    const xs = []; for (let i = 0; i <= 60; i++) xs.push(Math.round(x0 + (x1 - x0) * i / 60));
+    xs.push(base.income, sim.income);
+    return [...new Set(xs)].sort((a, b) => a - b).map(x => ({ x, y: E.calculate({ ...p, incomeStr: String(x) }, { lenient: true }).tax || 0 }));
+  }, [p, base.income, sim.income]);
+  const W = Math.max(w, 200), H = W < 340 ? 220 : 250, m = { l: W < 340 ? 44 : 54, r: 12, t: 12, b: 32 };
+  const x0 = pts[0].x, x1 = pts[pts.length - 1].x, yMax = Math.max(...pts.map(q => q.y), 1) * 1.08;
+  const sx = x => m.l + (x - x0) / ((x1 - x0) || 1) * (W - m.l - m.r);
+  const sy = y => H - m.b - (y / yMax) * (H - m.t - m.b);
+  const path = arr => arr.map((q, i) => (i ? 'L' : 'M') + sx(q.x).toFixed(1) + ' ' + sy(q.y).toFixed(1)).join(' ');
+  const lo = Math.min(base.income, sim.income), hi = Math.max(base.income, sim.income);
+  const seg = pts.filter(q => q.x >= lo && q.x <= hi);
+  const tick = v => {
+    if (lang === 'zh') { if (v < 10000) return String(Math.round(v)); const wn = v / 10000; return (Number.isInteger(wn) ? wn : wn.toFixed(1)) + '萬'; }
+    return v >= 1e6 ? (v / 1e6).toFixed(v >= 1e7 ? 0 : 1) + 'M' : Math.round(v / 1000) + 'k';
+  };
+  const yT = [0, 1, 2, 3, 4].map(i => yMax / 1.08 * i / 4), xT = [0, 1, 2, 3].map(i => x0 + (x1 - x0) * i / 3);
+  return (<div>
+    <div ref={ref} className="curveWrap">
+      {w > 0 && <svg width={W} height={H} role="img" aria-label={t('sim.c2.aria', { cur: fmt.hkd(base.income), curTax: fmt.hkd(base.tax), sim: fmt.hkd(sim.income), simTax: fmt.hkd(sim.tax) })}>
+        {yT.map((v, i) => (<g key={i}><line x1={m.l} x2={W - m.r} y1={sy(v)} y2={sy(v)} stroke="#E5E5E5" /><text x={m.l - 6} y={sy(v) + 4} textAnchor="end" fontSize="11" fill="#707070">{tick(v)}</text></g>))}
+        {xT.map((v, i) => (<text key={i} x={sx(v)} y={H - 12} textAnchor={i === 0 ? 'start' : i === xT.length - 1 ? 'end' : 'middle'} fontSize="11" fill="#707070">{tick(v)}</text>))}
+        <path d={path(pts)} fill="none" stroke="#9A9A9A" strokeWidth="2" />
+        {seg.length > 1 && <path d={path(seg)} fill="none" stroke="#EC6519" strokeWidth="4" />}
+        <circle cx={sx(base.income)} cy={sy(base.tax)} r="6" fill="#202020" stroke="#fff" strokeWidth="2"><title>{t('sim.c2.tip', { label: t('sim.cmp.cur'), inc: fmt.hkd(base.income), tax: fmt.hkd(base.tax) })}</title></circle>
+        <circle cx={sx(sim.income)} cy={sy(sim.tax)} r="6" fill="#EC6519" stroke="#fff" strokeWidth="2"><title>{t('sim.c2.tip', { label: t('sim.cmp.sim'), inc: fmt.hkd(sim.income), tax: fmt.hkd(sim.tax) })}</title></circle>
+      </svg>}
+    </div>
+    <div className="dots"><span><i style={{ background: '#202020' }} />{t('sim.cmp.cur')}</span><span><i style={{ background: '#EC6519' }} />{t('sim.cmp.sim')}</span><span className="muted axes">{t('sim.c2.axes')}</span></div>
+  </div>);
+}
+
+/* ---------- profile ---------- */
+function DeductionCard({ title, cap, detail, error, children }) {
+  const { tr } = useI18n();
+  return (<div className="dedCard">
+    <div className="cardHead"><h4>{title}</h4><span className="muted" style={{ fontSize: '.8rem' }}>{cap}</span></div>
+    {children}
+    {error && <p className="error" role="alert">{tr(error)}</p>}
+    {detail && detail.note && <p className={'status ' + (detail.amount > 0 ? 'ok' : 'pending')}>{tr(detail.note)}</p>}
+  </div>);
+}
+
+function ProfileForm({ p, setP, r }) {
+  const { t, tr } = useI18n();
+  const up = patch => setP(prev => ({ ...prev, ...patch }));
+  const setChildCount = n => setP(prev => {
+    const kids = prev.children.slice(0, n); while (kids.length < n) kids.push({ dob: '', fullTime: false });
+    return { ...prev, childCount: n, children: kids };
+  });
+  const setChild = (i, patch) => setP(prev => ({ ...prev, children: prev.children.map((c, j) => j === i ? { ...c, ...patch } : c) }));
+  const setDep = (i, patch) => setP(prev => ({ ...prev, dependants: prev.dependants.map((d, j) => j === i ? { ...d, ...patch } : d) }));
+  const setVhis = (i, patch) => setP(prev => ({ ...prev, vhis: prev.vhis.map((v, j) => j === i ? { ...v, ...patch } : v) }));
+  const setCond = (key, idx, val) => setP(prev => ({ ...prev, [key]: { ...prev[key], c: prev[key].c.map((x, j) => j === idx ? val : x) } }));
+  const dd = r.deductionDetails;
+  const chooseOpt = { value: '', label: t('opt.choose') };
+  const mpfParams = { pct: R.mpfEstimate.pct, max: fmt.hkd(R.mpfEstimate.maxMonthlyContribution), min: fmt.hkd(R.mpfEstimate.minMonthlyIncome) };
+
+  return (<div>
+    <div className="cols">
+      <div>
+        <Field id="income" label={t('f.income')} info={t('f.income.info')} error={r.errors.income}>
+          <MoneyInput id="income" value={p.incomeStr} onChange={v => up({ incomeStr: v })} invalid={!!r.errors.income} />
+        </Field>
+
+        <div className="field">
+          <LabelInfo label={t('f.mpf')} info={t('term.mpf', { pct: R.mpfEstimate.pct + '%', max: mpfParams.max })} />
+          <Segmented name="mpfMode" label={t('f.mpf.aria')} value={p.mpfMode} onChange={v => up({ mpfMode: v })}
+            options={[{ value: 'manual', label: t('f.mpf.manual') }, { value: 'auto', label: t('f.mpf.auto') }]} />
+          <div style={{ marginTop: 10 }}>
+            {p.mpfMode === 'manual'
+              ? <MoneyInput id="mpf" value={p.mpfStr} onChange={v => up({ mpfStr: v })} invalid={!!r.errors.mpf} />
+              : <div className="money"><span className="prefix">HK$</span><input aria-label={t('f.mpf.estAria')} disabled value={fmt.num(r.mpf.entered)} readOnly /></div>}
+          </div>
+          <p className="hint" style={{ marginTop: 8 }}>
+            {p.mpfMode === 'manual' ? t('f.mpf.hintManual', { cap: fmt.hkd(R.cap.mpf) }) : t('f.mpf.hintAuto', mpfParams)}
+          </p>
+          {r.errors.mpf && <p className="error" role="alert">{tr(r.errors.mpf)}</p>}
+        </div>
+
+        <div className="field">
+          <LabelInfo label={t('f.marital')} />
+          <Segmented name="marital" label={t('f.marital')} value={p.marital} onChange={v => up({ marital: v })}
+            options={[{ value: 'single', label: t('mar.single') }, { value: 'married', label: t('mar.married') }, { value: 'other', label: t('mar.other') }, { value: 'changed', label: t('mar.changed') }]} />
+          {p.marital === 'married' && (<div className="panel">
+            <p className="hint"><Rich text={t('f.mpa.hint')} /></p>
+            <Field id="lives" label={t('f.lives')}>
+              <Select id="lives" value={p.livesWithSpouse} onChange={v => up({ livesWithSpouse: v })} options={[chooseOpt, { value: 'yes', label: t('opt.yes') }, { value: 'no', label: t('opt.no') }]} />
+            </Field>
+            <Field id="spinc" label={t('f.spinc')} hint={t('f.spinc.hint')}>
+              <Select id="spinc" value={p.spouseIncome} onChange={v => up({ spouseIncome: v })} options={[
+                chooseOpt, { value: 'no', label: t('sp.no') }, { value: 'separate', label: t('sp.sep') }, { value: 'joint', label: t('sp.joint') }]} />
+            </Field>
+            {r.mpa.note && <p className={'status ' + (r.mpa.status === 'ok' ? 'ok' : 'pending')}>{tr(r.mpa.note)}</p>}
+          </div>)}
+          {p.marital === 'changed' && <p className="status unsupported">{t('f.changedWarn')}</p>}
+        </div>
+      </div>
+
+      <div>
+        <div className="field">
+          <LabelInfo htmlFor="childCount" label={t('f.childCount')} info={t('f.childCount.info')} />
+          <Select id="childCount" value={String(p.childCount)} onChange={v => setChildCount(Number(v))}
+            options={Array.from({ length: R.allowance.maxChildren + 1 }, (_, i) => ({ value: String(i), label: i === 0 ? t('opt.none') : String(i) }))} />
+        </div>
+        {p.childCount > 0 && (<div>
+          {p.children.map((c, i) => { const ev = r.children[i]; const age = c.dob && E.isValidDate(c.dob) ? E.ageOn(c.dob, R.start) : null;
+            return (<div className="childRow" key={i}>
+              <label htmlFor={'dob' + i}>{t('f.childDob', { n: i + 1 })}</label>
+              <input id={'dob' + i} type="date" min="1990-01-01" value={c.dob} onChange={e => setChild(i, { dob: e.target.value })} style={{ marginTop: 6 }} />
+              {age !== null && age >= 18 && age < 25 && <Check checked={c.fullTime} onChange={v => setChild(i, { fullTime: v })}>{t('f.fullTime')}</Check>}
+              {ev && ev.note && <p className={'status ' + ev.status}>{tr(ev.note)}</p>}
+            </div>); })}
+          <Field id="childClaim" label={t('f.childClaim')}>
+            <Select id="childClaim" value={p.childClaim} onChange={v => up({ childClaim: v })} options={[
+              { value: 'all', label: t('f.childClaim.all') }, { value: 'split', label: t('f.childClaim.split') }]} />
+          </Field>
+          {p.childCount >= 2 && (<div className="notice">
+            <Check checked={p.proposed} onChange={v => up({ proposed: v })}><Rich text={t('f.proposed', { amt: fmt.hkd(R.proposed.childAllowance) })} /></Check>
+          </div>)}
+          {!p.proposed && r.proposalAvailable && <p className="status pending">{t('f.proposedAvail')}</p>}
+          <p className="hint">{t('f.singleParent')}</p>
+        </div>)}
+      </div>
+    </div>
+
+    <div style={{ marginTop: 8 }}>
+      <Accordion title={t('acc.dep.title')} subtitle={t('acc.dep.sub')} badge={p.dependants.length ? String(p.dependants.length) : null}>
+        <p className="hint">{t('dep.hint')}</p>
+        {p.dependants.map((d, i) => { const ev = r.dependants[i]; return (<div className="depCard" key={i}>
+          <div className="cardHead"><h4>{t('dep.title', { n: i + 1 })}</h4><button type="button" className="linkBtn" onClick={() => setP(prev => ({ ...prev, dependants: prev.dependants.filter((_, j) => j !== i) }))}>{t('btn.remove')}</button></div>
+          <Field id={'dage' + i} label={t('dep.age')}>
+            <Select id={'dage' + i} value={d.age} onChange={v => setDep(i, { age: v })} options={[chooseOpt,
+              { value: '60', label: t('dep.age60', { amt: fmt.hkd(R.allowance.parent60) }) }, { value: '55', label: t('dep.age55', { amt: fmt.hkd(R.allowance.parent55) }) }, { value: 'under55', label: t('dep.ageU55') }]} />
+          </Field>
+          <Check checked={d.resident} onChange={v => setDep(i, { resident: v })}>{t('dep.resident')}</Check>
+          <Field id={'dsup' + i} label={t('dep.support')}>
+            <Select id={'dsup' + i} value={d.support} onChange={v => setDep(i, { support: v })} options={[chooseOpt,
+              { value: 'livesWith', label: t('dep.sup.lives') }, { value: 'contributed', label: t('dep.sup.contrib') }, { value: 'none', label: t('dep.sup.none') }]} />
+          </Field>
+          {d.support === 'livesWith' && <Check checked={d.fullYear} onChange={v => setDep(i, { fullYear: v })}>{t('dep.fullYear')}</Check>}
+          <Field id={'dcl' + i} label={t('dep.claim')}>
+            <Select id={'dcl' + i} value={d.claim} onChange={v => setDep(i, { claim: v })} options={[{ value: 'sole', label: t('dep.claim.sole') }, { value: 'shared', label: t('dep.claim.shared') }]} />
+          </Field>
+          {d.age === '60' && (<div>
+            <Check checked={d.care} onChange={v => setDep(i, { care: v })}>{t('dep.care', { cap: fmt.hkd(R.cap.erce) })}</Check>
+            {d.care && <Field id={'care' + i} label={t('dep.careAmt')} error={r.errors['care' + i]}><MoneyInput id={'care' + i} value={d.careStr} onChange={v => setDep(i, { careStr: v })} invalid={!!r.errors['care' + i]} /></Field>}
+          </div>)}
+          {ev && ev.note && <p className={'status ' + ev.status}>{tr(ev.note)}</p>}
+          {ev && ev.careNote && <p className="status ok">{tr(ev.careNote)}</p>}
+        </div>); })}
+        {p.dependants.length < 8 && <button type="button" className="btn ghost small" onClick={() => setP(prev => ({ ...prev, dependants: [...prev.dependants, E.newDependant()] }))}>{t('btn.addDep')}</button>}
+      </Accordion>
+
+      <Accordion title={t('acc.other.title')} subtitle={t('acc.other.sub')}>
+        <DeductionCard title={t('card.tvc')} cap={t('cap.label', { amt: fmt.hkd(R.cap.tvc) })} detail={dd.tvc} error={r.errors.tvc}>
+          <Field id="tvc" label={t('ded.paid')}><MoneyInput id="tvc" value={p.tvc.amountStr} onChange={v => up({ tvc: { ...p.tvc, amountStr: v } })} invalid={!!r.errors.tvc} /></Field>
+          <Check checked={p.tvc.ok} onChange={v => up({ tvc: { ...p.tvc, ok: v } })}>{t(E.CONDITION_KEYS.tvc[0])}</Check>
+        </DeductionCard>
+
+        <DeductionCard title={t('card.vhis')} cap={t('cap.perPerson', { amt: fmt.hkd(R.cap.vhisPerPerson) })}>
+          {p.vhis.map((v, i) => (<div key={i} style={{ borderTop: i ? '1px solid var(--line)' : 0, paddingTop: i ? 12 : 0 }}>
+            <div className="cardHead"><span className="lbl">{t('ded.insured', { n: i + 1 })}</span><button type="button" className="linkBtn" onClick={() => setP(prev => ({ ...prev, vhis: prev.vhis.filter((_, j) => j !== i) }))}>{t('btn.remove')}</button></div>
+            <Field id={'vh' + i} label={t('ded.premium')} error={r.errors['vhis' + i]}><MoneyInput id={'vh' + i} value={v.amountStr} onChange={x => setVhis(i, { amountStr: x })} invalid={!!r.errors['vhis' + i]} /></Field>
+            <Check checked={v.ok} onChange={x => setVhis(i, { ok: x })}>{t(E.CONDITION_KEYS.vhis[0])}</Check>
+            {dd.vhis[i] && dd.vhis[i].note && <p className={'status ' + (dd.vhis[i].amount > 0 ? 'ok' : 'pending')}>{tr(dd.vhis[i].note)}</p>}
+          </div>))}
+          {p.vhis.length < 6 && <button type="button" className="btn ghost small" onClick={() => setP(prev => ({ ...prev, vhis: [...prev.vhis, E.newVhis()] }))}>{t('btn.addInsured')}</button>}
+        </DeductionCard>
+
+        <DeductionCard title={t('card.hli')} cap={t('cap.label', { amt: fmt.hkd(R.cap.hli) })} detail={dd.hli} error={r.errors.hli}>
+          <Field id="hli" label={t('ded.hliAmt')}><MoneyInput id="hli" value={p.hli.amountStr} onChange={v => up({ hli: { ...p.hli, amountStr: v } })} invalid={!!r.errors.hli} /></Field>
+          {E.CONDITION_KEYS.hli.map((k, i) => <Check key={k} checked={p.hli.c[i]} onChange={v => setCond('hli', i, v)}>{t(k)}</Check>)}
+          <p className="hint">{t('ded.hliExtra')}</p>
+        </DeductionCard>
+
+        <DeductionCard title={t('card.selfEd')} cap={t('cap.label', { amt: fmt.hkd(R.cap.selfEd) })} detail={dd.selfEd} error={r.errors.selfEd}>
+          <Field id="selfEd" label={t('ded.selfEdAmt')}><MoneyInput id="selfEd" value={p.selfEd.amountStr} onChange={v => up({ selfEd: { ...p.selfEd, amountStr: v } })} invalid={!!r.errors.selfEd} /></Field>
+          {E.CONDITION_KEYS.selfEd.map((k, i) => <Check key={k} checked={p.selfEd.c[i]} onChange={v => setCond('selfEd', i, v)}>{t(k)}</Check>)}
+        </DeductionCard>
+        <p className="hint">{t('ded.unsupported')}</p>
+      </Accordion>
+    </div>
+  </div>);
+}
+
+/* ---------- results ---------- */
+function ResultsBlocked({ r }) {
+  const { t, tr } = useI18n();
+  if (r.unsupported.length) return (<div className="notice err" role="alert"><strong>{t('blk.uns')}</strong>
+    <ul>{r.unsupported.map((u, i) => <li key={i}>{tr(u)}</li>)}</ul><p style={{ marginTop: 6 }}>{t('blk.adviser')}</p></div>);
+  return (<div className="notice err" role="alert"><strong>{t('blk.fix')}</strong>
+    <ul>{Object.entries(r.errors).map(([k, v]) => <li key={k}>{tr(v)}</li>)}</ul></div>);
+}
+
+/* Desktop: normal table. Under 600px the CSS turns each row into a compact two-line block. */
+function BandTable({ calc }) {
+  const { t } = useI18n();
+  const lab = (row, i) => i === 0 ? t('bt.first', { amt: fmt.hkd(row.width) }) : (isFinite(row.width) ? t('bt.next', { amt: fmt.hkd(row.width) }) : t('bt.rest'));
+  return (<table className="tbl bands">
+    <thead><tr><th>{t('bt.band')}</th><th>{t('bt.amount')}</th><th>{t('bt.rate')}</th><th>{t('bt.tax')}</th></tr></thead>
+    <tbody>{calc.rows.map((row, i) => (<tr key={i} className={row.amount === 0 ? 'zero' : ''}>
+      <td className="c-band">{lab(row, i)}</td>
+      <td className="c-amt" data-label={t('bt.amount')}>{fmt.hkd(row.amount)}</td>
+      <td className="c-rate" data-label={t('bt.rate')}>{row.pct}%</td>
+      <td className="c-tax">{'HK$' + fmt.num(row.tax, 2)}</td></tr>))}</tbody>
+    <tfoot><tr><td colSpan="3">{t('bt.total')}</td><td>{fmt.hkd(calc.tax)}</td></tr></tfoot>
+  </table>);
+}
+
+function StepsPanel({ r }) {
+  const { t, tr } = useI18n();
+  return (<ol className="steps">
+    <li><h4>{t('step1.h')}</h4><div className="kv"><span>{t('step1.row')}</span><span>{fmt.hkd(r.income)}</span></div></li>
+    <li><h4>{t('step2.h')}</h4>
+      {r.deductionItems.length ? r.deductionItems.map(d => <div className="kv" key={d.key}><span>{tr(d.label)}</span><span>{'−' + fmt.hkd(d.amount)}</span></div>) : <div className="kv"><span>{t('step2.none')}</span><span>HK$0</span></div>}
+      <div className="kv total"><span>{t('step2.net')}</span><span>{fmt.hkd(r.netIncome)}</span></div></li>
+    <li><h4>{t('step3.h')}</h4>
+      {r.allowanceItems.map(a => <div className="kv" key={a.key}><span>{tr(a.label)}</span><span>{'−' + fmt.hkd(a.amount)}</span></div>)}
+      <div className="kv total"><span>{t('step3.nci')}</span><span>{fmt.hkd(r.nci)}</span></div></li>
+    <li><h4>{t('step4.h')}</h4><BandTable calc={r.progressive} /></li>
+    <li><h4>{t('step5.h')}</h4><BandTable calc={r.standard} /></li>
+    <li><h4>{t('step6.h')}</h4>
+      <div className="kv total" style={{ borderTop: 0, marginTop: 0, paddingTop: 3 }}><span>{t('step6.final', { method: t(r.method === 'standard' ? 'method.std' : 'method.prog') })}</span><span>{fmt.hkd(r.tax)}</span></div>
+      <p style={{ marginTop: 8 }}>{t('step6.noRed')}</p></li>
+  </ol>);
+}
+
+function Stat({ label, info, value, sub }) {
+  return (<div className="stat"><div className="statTop"><LabelInfo label={label} info={info} /><span className="statVal">{value}</span></div>{sub && <p className="statSub">{sub}</p>}</div>);
+}
+
+function Results({ r }) {
+  const { t, tr } = useI18n();
+  if (!r.ok) return <ResultsBlocked r={r} />;
+  const inc = r.income, mo = n => t('res.perMonth', { amt: fmt.hkd(n / 12) });
+  return (<div>
+    <div className="hero">
+      <p className="eyebrow">{t('res.eyebrow', { year: R.year })}</p>
+      <p className="heroNum" aria-live="polite">{fmt.hkd(r.tax)}</p>
+      <p className="heroSub">{t('res.sub', { mo: mo(r.tax) })}</p>
+      <div className="chips">
+        <div className={'chip' + (r.method === 'progressive' ? ' on' : '')}><span>{t('chip.prog')}</span><strong>{fmt.hkd(r.progressive.tax)}</strong>{r.method === 'progressive' && <em>{t('chip.applies')}</em>}</div>
+        <div className={'chip' + (r.method === 'standard' ? ' on' : '')}><span>{t('chip.std')}</span><strong>{fmt.hkd(r.standard.tax)}</strong>{r.method === 'standard' && <em>{t('chip.applies')}</em>}</div>
+      </div>
+      <p className="hint" style={{ marginTop: 8 }}>{r.progressive.tax === r.standard.tax ? t('res.same') : t('res.lower')}</p>
+    </div>
+
+    {r.usedProposal && <div className="notice"><Rich text={t('res.prop', { amt: fmt.hkd(R.proposed.childAllowance) })} /></div>}
+    {r.warnings.map((w, i) => <div className="notice" key={i}>{tr(w)}</div>)}
+    {r.pending.length > 0 && <div className="notice"><strong>{t('res.pend')}</strong><ul>{r.pending.map((x, i) => <li key={i}>{tr(x)}</li>)}</ul></div>}
+
+    <div className="cols wide-left" style={{ marginTop: 24 }}>
+      <div>
+        <Stat label={t('st.eff')} info={t('term.effective')} value={fmt.pct(r.effectiveRate, 2)} />
+        <Stat label={t('st.nci')} info={t('term.nci')} value={fmt.hkd(r.nci)} />
+        <Stat label={t('st.after')} value={fmt.hkd(r.afterTax)} sub={mo(r.afterTax)} />
+        <Stat label={t('st.afterMpf')} info={t('term.mpf', { pct: R.mpfEstimate.pct + '%', max: fmt.hkd(R.mpfEstimate.maxMonthlyContribution) })} value={fmt.hkd(r.afterTaxAndMpf)} sub={t('st.afterMpf.sub', { mo: mo(r.afterTaxAndMpf), mpf: fmt.hkd(r.mpf.entered) })} />
+        <Stat label={t('st.al')} info={t('term.allowance')} value={fmt.hkd(r.totalAllowances)} />
+        <Stat label={t('st.ded')} info={t('term.deduction', { cap: fmt.hkd(R.cap.mpf) })} value={fmt.hkd(r.totalDeductions)} />
+      </div>
+      <div>
+        <div className="chartBlock">
+          <h3>{t('ch1.title')}</h3>
+          <p className="chartCap">{t('ch1.cap')}</p>
+          <StackedBar total={inc} ariaLabel={t('ch1.aria', { tax: fmt.hkd(r.tax), rem: fmt.hkd(r.afterTax), inc: fmt.hkd(inc) })}
+            segments={[{ key: 't', label: t('seg.tax'), value: r.tax, color: 'var(--accent)' }, { key: 'a', label: t('seg.remain'), value: r.afterTax, color: 'var(--grey1)' }]} />
+        </div>
+        <div className="chartBlock">
+          <h3>{t('ch2.title')}</h3>
+          <p className="chartCap">{t('ch2.cap')}</p>
+          <StackedBar total={inc} ariaLabel={t('ch2.aria', { inc: fmt.hkd(inc), ded: fmt.hkd(r.deductionsApplied), al: fmt.hkd(r.allowancesApplied), nci: fmt.hkd(r.nci) })}
+            segments={[{ key: 'd', label: t('seg.ded'), value: r.deductionsApplied, color: '#BDBDBD' },
+              { key: 'al', label: t('seg.al'), value: r.allowancesApplied, color: '#E1E1E1' },
+              { key: 'n', label: t('seg.nci'), value: r.nci, color: '#707070', ink: '#fff' }]} />
+          {r.method === 'standard' && <p className="chartCap" style={{ marginTop: 8 }}>{t('ch2.std', { net: fmt.hkd(r.netIncome) })}</p>}
+        </div>
+      </div>
+    </div>
+
+    <Accordion title={t('acc.how')}><StepsPanel r={r} /></Accordion>
+  </div>);
+}
+
+/* ---------- simulator ---------- */
+function Simulator({ p, r, delta, setDelta, typed, setTyped }) {
+  const { t, tr } = useI18n();
+  if (!r.ok) return <div className="notice err">{t('sim.fix')}</div>;
+  const simIncome = Math.max(0, r.income + delta);
+  const sim = E.calculate({ ...p, incomeStr: String(simIncome) }, { lenient: true });
+  const step = 5000, lo = -Math.floor(r.income * 0.5 / step) * step, hi = Math.max(200000, Math.ceil(r.income / step) * step);
+  const sliderVal = Math.min(hi, Math.max(lo, delta));
+  const typedErr = typed !== null ? E.parseMoney(typed, { required: true }).error : null;
+  const dInc = sim.income - r.income, dTax = sim.tax - r.tax, dAfter = sim.afterTax - r.afterTax;
+  const up = dInc >= 0;
+  const share = dInc === 0 ? null : (up ? dAfter / dInc : dTax / dInc);
+  const rows = [
+    [t('sim.r.income'), fmt.hkd(r.income), fmt.hkd(sim.income)],
+    [t('sim.r.tax'), fmt.hkd(r.tax), fmt.hkd(sim.tax)],
+    [t('sim.r.eff'), fmt.pct(r.effectiveRate, 2), fmt.pct(sim.effectiveRate, 2)],
+    [t('sim.r.after'), fmt.hkd(r.afterTax), fmt.hkd(sim.afterTax)],
+    [t('sim.r.afterMpf'), fmt.hkd(r.afterTaxAndMpf), fmt.hkd(sim.afterTaxAndMpf)]
+  ];
+  return (<div>
+    <p className="insight" aria-live="polite">{tr(E.buildInsight(r, sim))}</p>
+    {share !== null && <p className="shareLine">{up ? t('sim.share.up') : t('sim.share.down')}: <strong>{fmt.pct(share)}</strong></p>}
+    <div className="cols">
+      <div>
+        <div className="field">
+          <LabelInfo htmlFor="simSlider" label={t('sim.adjust')} />
+          <input id="simSlider" className="slider" type="range" min={lo} max={hi} step={step} value={sliderVal}
+            onChange={e => { setDelta(Number(e.target.value)); setTyped(null); }}
+            aria-valuetext={t('sim.sliderText', { amt: fmt.signedHkd(delta) })} />
+          <div className="sliderMeta"><span>{fmt.signedHkd(lo)}</span><strong style={{ color: 'var(--text)' }}>{fmt.signedHkd(delta)}</strong><span>{fmt.signedHkd(hi)}</span></div>
+        </div>
+        <Field id="simSalary" label={t('sim.type')} error={typedErr}>
+          <MoneyInput id="simSalary" value={typed !== null ? typed : fmt.num(simIncome)} invalid={!!typedErr}
+            onChange={v => { setTyped(v); const q = E.parseMoney(v, { required: true }); if (!q.error) setDelta(q.value - r.income); }} />
+          {typed !== null && <button type="button" className="linkBtn" onClick={() => setTyped(null)}>{t('btn.done')}</button>}
+        </Field>
+        <button type="button" className="btn ghost small" onClick={() => { setDelta(50000); setTyped(null); }}>{t('btn.simReset')}</button>
+        <div className="notice" style={{ marginTop: 16 }}>{p.mpfMode === 'manual' ? t('sim.assume.manual', { mpf: fmt.hkd(r.mpf.entered) }) : t('sim.assume.auto')}</div>
+      </div>
+      <div>
+        <table className="tbl sim">
+          <thead><tr><th>{t('sim.col.metric')}</th><th>{t('sim.col.cur')}</th><th>{t('sim.col.sim')}</th></tr></thead>
+          <tbody>{rows.map(([a, b, c]) => <tr key={a}>
+            <td className="s-m">{a}</td>
+            <td className="s-v" data-label={t('sim.col.cur')}>{b}</td>
+            <td className="s-v hl" data-label={t('sim.col.sim')}>{c}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </div>
+
+    <div className="cols" style={{ marginTop: 28 }}>
+      <div className="chartBlock"><h3>{t('sim.c1.title')}</h3><CompareBars base={r} sim={sim} /></div>
+      <div className="chartBlock"><h3>{t('sim.c2.title')}</h3>
+        <p className="chartCap">{t('sim.c2.cap')}</p>
+        <TaxCurve p={p} base={r} sim={sim} /></div>
+    </div>
+  </div>);
+}
+
+/* ---------- methodology (single collapsed accordion) ---------- */
+function Methodology() {
+  const { t } = useI18n();
+  return (<Accordion level={2} title={t('sec.method.title')}>
+    <div className="method">
+      <p>{t('m.method')}</p>
+      <p>{t('m.source')}: <a href={t('m.url')} target="_blank" rel="noopener noreferrer">{t('m.link')}</a></p>
+      <p className="limits">{t('m.limits')}</p>
+    </div>
+  </Accordion>);
+}
+
+/* ---------- App ---------- */
+function App() {
+  const [lang, setLang] = useState(getInitialLang);
+  const [p, setP] = useState(E.defaultProfile);
+  const [delta, setDelta] = useState(50000);
+  const [typed, setTyped] = useState(null);
+  const [resetKey, setResetKey] = useState(0);
+  const i18n = useMemo(() => ({ lang, ...I18N.make(lang) }), [lang]);
+  const { t } = i18n;
+  const r = useMemo(() => E.calculate(p), [p]); // language-independent
+  const reset = () => { setP(E.defaultProfile()); setDelta(50000); setTyped(null); setResetKey(k => k + 1); }; // language is NOT reset
+
+  useEffect(() => {
+    document.documentElement.lang = I18N.LANG_ATTR[lang];
+    document.title = t('doc.title');
+    const m = document.querySelector('meta[name="description"]'); if (m) m.setAttribute('content', t('doc.desc'));
+    try { window.localStorage.setItem('hktax-lang', lang); } catch (e) {}
+  }, [lang]);
+
+  /* Self-checks run once on load and report to the browser console (no longer shown on the page). */
+  useEffect(() => {
+    const failed = E.runSelfTests().filter(x => !x.pass);
+    const au = I18N.audit();
+    if (failed.length) console.error('Tax self-tests FAILED:', failed.map(x => x.id));
+    if (au.problems.length) console.error('i18n problems:', au.problems);
+    if (!failed.length && !au.problems.length) console.info('HK Tax Insight: all tax self-tests and language-pack checks passed.');
+  }, []);
+
+  return (<I18nCtx.Provider value={i18n}><div>
+    <header className="masthead"><div className="wrap">
+      <span className="brand"><i />HK TAX INSIGHT</span>
+      <LangSwitch lang={lang} setLang={setLang} />
+    </div></header>
+    <main>
+      <section className="intro" aria-labelledby="intro-h"><div className="wrap">
+        <h1 id="intro-h">{t('intro.title')}</h1>
+        <p className="deck">{t('intro.sub')}</p>
+      </div></section>
+
+      <Section id="profile" first title={t('sec.profile.title')}>
+        <div key={resetKey}>
+          <ProfileForm p={p} setP={setP} r={r} />
+        </div>
+        <div className="live" aria-live="polite">
+          <span>{r.ok ? <>{t('live.est')} <strong>{fmt.hkd(r.tax)}</strong></> : <span className="error">{t('live.fix')}</span>}</span>
+          <span className="liveActions"><a href="#results">{t('live.see')}</a><button type="button" className="linkBtn" onClick={reset}>{t('btn.reset')}</button></span>
+        </div>
+      </Section>
+
+      <Section id="results" alt title={t('sec.results.title')}>
+        <Results r={r} />
+      </Section>
+
+      <Section id="simulator" title={t('sec.sim.title')}>
+        <Simulator p={p} r={r} delta={delta} setDelta={setDelta} typed={typed} setTyped={setTyped} />
+      </Section>
+
+      <section className="sec compact" id="methodology"><div className="wrap">
+        <Methodology />
+      </div></section>
+    </main>
+  </div></I18nCtx.Provider>);
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+
+
+</body></html>
